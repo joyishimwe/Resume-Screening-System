@@ -1,0 +1,112 @@
+{
+  "roles": [
+    "Data Scientist",
+    "Software Engineer",
+    "Web Developer"
+  ],
+  "accuracy": 99.3,
+  "cv_mean": 98.9,
+  "cv_std": 0.6,
+  "cv_scores": [
+    98.8,
+    99.3,
+    97.9,
+    99.3,
+    99.3
+  ],
+  "n_features": 5000,
+  "n_estimators": 200,
+  "n_train": 1680,
+  "n_test": 420,
+  "n_total": 2100,
+  "shortlist_stats": {
+    "Software Engineer": {
+      "accuracy": 73.6,
+      "n_total": 700,
+      "n_shortlist": 325,
+      "n_reject": 375,
+      "threshold": 0.203
+    },
+    "Data Scientist": {
+      "accuracy": 62.1,
+      "n_total": 700,
+      "n_shortlist": 320,
+      "n_reject": 380,
+      "threshold": 0.212
+    },
+    "Web Developer": {
+      "accuracy": 73.6,
+      "n_total": 700,
+      "n_shortlist": 326,
+      "n_reject": 374,
+      "threshold": 0.203
+    }
+  },
+  "skill_keywords": {
+    "Software Engineer": [
+      "python",
+      "java",
+      "javascript",
+      "react",
+      "node",
+      "sql",
+      "git",
+      "docker",
+      "aws",
+      "spring",
+      "kubernetes",
+      "typescript",
+      "rest",
+      "mongodb",
+      "postgresql",
+      "redis",
+      "ci/cd",
+      "linux",
+      "kafka",
+      "microservices"
+    ],
+    "Data Scientist": [
+      "python",
+      "machine learning",
+      "tensorflow",
+      "pytorch",
+      "pandas",
+      "numpy",
+      "sql",
+      "statistics",
+      "nlp",
+      "deep learning",
+      "scikit",
+      "keras",
+      "r",
+      "tableau",
+      "data analysis",
+      "feature engineering",
+      "neural network",
+      "regression",
+      "classification"
+    ],
+    "Web Developer": [
+      "html",
+      "css",
+      "javascript",
+      "react",
+      "vue",
+      "angular",
+      "php",
+      "mysql",
+      "bootstrap",
+      "jquery",
+      "wordpress",
+      "node",
+      "laravel",
+      "sass",
+      "figma",
+      "responsive",
+      "frontend",
+      "backend",
+      "graphql"
+    ]
+  },
+  "dataset": "dataset.csv (2100 rows)"
+}

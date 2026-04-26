@@ -1,0 +1,143 @@
+/* ── Jobs grid ── */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.job-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary), #34d399);
+}
+.job-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #a7f3d0; }
+
+.job-card-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 10px;
+}
+.job-card-header h3 { font-size: 15px; font-weight: 800; color: var(--text); }
+
+.job-meta { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+.job-skills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.skills-label { font-size: 12px; color: var(--text-light); font-weight: 600; }
+.skill-tag {
+  background: var(--secondary-light);
+  color: var(--secondary-dark);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+  color: #fff; border: none; border-radius: var(--radius);
+  padding: 11px; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+  font-family: var(--sans); margin-top: auto;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+}
+.btn-apply:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,0.4); }
+.btn-apply.applied { background: linear-gradient(135deg, #6ee7b7, #34d399); cursor: default; box-shadow: none; }
+.btn-apply:disabled { opacity: 0.75; transform: none; }
+
+/* ── Notifications ── */
+.notif-list { display: flex; flex-direction: column; }
+
+.notif-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-light);
+  position: relative; transition: var(--transition);
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: #f0f9ff; }
+.notif-item:hover { background: #f8faff; }
+
+.notif-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.notif-body { flex: 1; }
+.notif-message { font-size: 14px; color: var(--text); margin-bottom: 5px; line-height: 1.55; font-weight: 500; }
+.notif-date { font-size: 12px; color: var(--text-light); font-weight: 500; }
+.notif-dot {
+  width: 10px; height: 10px;
+  background: var(--primary); border-radius: 50%;
+  flex-shrink: 0; margin-top: 6px;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+/* ── Resume dropzone ── */
+.resume-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: #fafbff;
+}
+.resume-dropzone:hover,
+.resume-dropzone.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.resume-dropzone.has-file {
+  border-color: var(--secondary);
+  background: var(--secondary-light);
+}
+.dropzone-icon { font-size: 40px; margin-bottom: 10px; }
+.dropzone-text { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.dropzone-sub  { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
+.dropzone-hint { font-size: 12px; color: var(--text-light); }
+.dropzone-filename { font-size: 14px; font-weight: 800; color: var(--secondary-dark); margin-bottom: 4px; }
+.dropzone-size     { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.dropzone-change   { font-size: 12px; color: var(--text-light); text-decoration: underline; }
+
+/* ── CV banner ── */
+.cv-banner {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--warning-light);
+  border: 1px solid #fcd34d;
+  border-left: 4px solid var(--warning);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.cv-banner-ok {
+  background: var(--secondary-light);
+  border-color: #6ee7b7;
+  border-left-color: var(--secondary);
+}
+.cv-banner-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; }
+.cv-banner-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.cv-banner strong { display: block; font-size: 14px; color: var(--text); margin-bottom: 3px; font-weight: 700; }
+.cv-banner p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.55; font-weight: 500; }
+.cv-banner-btn {
+  background: var(--warning);
+  color: #fff; border: none; border-radius: var(--radius);
+  padding: 9px 20px; font-size: 13px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  font-family: var(--sans); flex-shrink: 0;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+}
+.cv-banner-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245,158,11,0.4); }
+.cv-banner-btn-ok { background: var(--secondary); box-shadow: 0 2px 8px rgba(16,185,129,0.3); }
+.cv-banner-btn-ok:hover { box-shadow: 0 4px 14px rgba(16,185,129,0.4); }

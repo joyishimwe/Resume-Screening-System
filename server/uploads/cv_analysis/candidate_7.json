@@ -1,0 +1,30 @@
+{
+  "candidate_id": 7,
+  "cv_filename": "candidate_7_1777720705114.docx",
+  "analysed_at": "2026-05-02T11:18:25.896Z",
+  "predicted_role": "Software Engineer",
+  "role_confidence": 42.5,
+  "all_role_scores": {
+    "Data Scientist": 28.5,
+    "Software Engineer": 42.5,
+    "Web Developer": 29
+  },
+  "extracted_skills": [
+    "python",
+    "r"
+  ],
+  "name_extracted": "ACCOMPLISHED STUDIES",
+  "email_extracted": "jodyneishimwe@gmail.com",
+  "phone_extracted": "0789467644",
+  "education_extracted": null,
+  "experience_extracted": 0,
+  "skills_extracted": [
+    "python",
+    "go",
+    "excel",
+    "communication",
+    "problem solving"
+  ],
+  "cv_text_length": 2078,
+  "cv_text_preview": " CURRICULUM VITAE(CV)   \n\n \n\n1. PERSONAL IDENTIFICATION  \n\n  Names: Ishimwe Josiane\n\n  Date of Birth: 09th, September 2002\n\n  Marital status: SINGLE   \n\n  Email address: jodyneishimwe@gmail.com\n\n  Cell Phone:0789467644\n\n\n\nACCOMPLISHED STUDIES   \n\nName of Schools attended   \n\nFrom   \n\nto   \n\nCertificate obtained   \n\nADVANCED DIPOLMA:RP Musanze college\n\n\n\n\n\n\n\n\n\n2022\n\n\n\n\n\n\n\n\n\n2025\n\n\n\n\n\n\n\n\n\nA1 in Information and Technology \n\n\n\n\n\n\n\n\n\nADVANCED LEVEL: G.S saint esprit Mushaka\n\n\n\n2018  \n\n\n\n2021  \n\nA2 in"
+}

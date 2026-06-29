@@ -1,0 +1,25 @@
+{
+  "candidate_id": 5,
+  "cv_filename": "candidate_5_1777479003996.docx",
+  "analysed_at": "2026-05-02T11:01:45.772Z",
+  "predicted_role": "Web Developer",
+  "role_confidence": 37.5,
+  "all_role_scores": {
+    "Data Scientist": 31.5,
+    "Software Engineer": 31,
+    "Web Developer": 37.5
+  },
+  "extracted_skills": [
+    "r"
+  ],
+  "name_extracted": "NIRINGIYIMANA Gilbert",
+  "email_extracted": "niringiyimanagilbertb20@gmail.com",
+  "phone_extracted": "+250790758612",
+  "education_extracted": "bachelor",
+  "experience_extracted": 0,
+  "skills_extracted": [
+    "go"
+  ],
+  "cv_text_length": 983,
+  "cv_text_preview": "Name: NIRINGIYIMANA Gilbert\nProvince: North, District: Musanze, Sector: Shingiro\nEmail: niringiyimanagilbertb20@gmail.com\nTelephone: +250790758612\n\nBackground Education:\n2008-2014: Muhingo Primary School\n2015-2017: G.S. Shingiro Secondary School\n2018-2021: APPEGA TVET School, Rwamagana District, Networking\n2022-2024: RP Musanze College, A1 in Information Technology\n2025-2026: RP Musanze College, A0 in Information Technology\n\nWorking Experience:\n2017: Internship at T-Commit Ltd, networking, 2 mon"
+}

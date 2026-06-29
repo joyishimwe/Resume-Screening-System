@@ -1,0 +1,41 @@
+CURRICULUM VITAE
+
+Name: Henry Nkurunziza
+Email: henry.nkurunziza@gmail.com
+Phone: +250788008008
+Address: Kigali, Rwanda
+Gender: Male
+
+PROFESSIONAL SUMMARY
+Full Stack Developer with 4 years of experience building end-to-end web applications.
+Proficient in both frontend and backend technologies with strong problem-solving skills.
+
+EDUCATION
+2015 - 2019: Bachelor's Degree in Computer Science, INES Ruhengeri
+2020: Meta Front-End Developer Certificate
+
+WORK EXPERIENCE
+2020 - 2024: Full Stack Developer at Klab Rwanda, Kigali
+- Built full-stack web applications using React, Node.js, and MongoDB
+- Developed RESTful APIs and GraphQL endpoints for mobile and web clients
+- Implemented authentication systems using JWT and OAuth
+- Deployed applications on AWS using Docker containers
+- Mentored junior developers and conducted technical interviews
+
+2019 - 2020: Web Developer Intern at Rwanda ICT Chamber
+- Developed company website using HTML, CSS, JavaScript and PHP
+- Built content management system using Laravel framework
+- Integrated MySQL database for data storage
+
+SKILLS
+JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, MySQL,
+PostgreSQL, GraphQL, REST APIs, HTML, CSS, Sass, Bootstrap, Tailwind,
+Docker, AWS, Git, PHP, Laravel, Vue, Angular, Redis, JWT, OAuth, Agile
+
+CERTIFICATIONS
+Meta Front-End Developer Certificate (2020)
+AWS Certified Developer (2022)
+freeCodeCamp Responsive Web Design (2019)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Basic

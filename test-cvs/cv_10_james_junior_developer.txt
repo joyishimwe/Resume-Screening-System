@@ -1,0 +1,43 @@
+CURRICULUM VITAE
+
+Name: James Nshimiyimana
+Email: james.nshimiyimana@gmail.com
+Phone: +250788010010
+Address: Huye, Rwanda
+Gender: Male
+
+PROFESSIONAL SUMMARY
+Recent Computer Science graduate with strong foundation in software development.
+Eager to apply programming skills in a professional environment and grow as a developer.
+
+EDUCATION
+2020 - 2024: Bachelor's Degree in Computer Science, University of Rwanda, Huye Campus
+2023: Internship at Rwanda Coding Academy
+
+WORK EXPERIENCE
+2023: Software Development Intern at Rwanda Coding Academy, Kigali (3 months)
+- Assisted in developing web applications using JavaScript and React
+- Fixed bugs and wrote unit tests for existing codebase
+- Participated in daily stand-ups and sprint planning meetings
+- Learned Git workflow and code review processes
+
+2022: IT Support Intern at Huye District Office (2 months)
+- Provided technical support to staff
+- Maintained computer hardware and software
+- Assisted with network troubleshooting
+
+PROJECTS
+- Student Management System: Built using PHP, MySQL, HTML, CSS, JavaScript
+- Weather App: React application consuming OpenWeather API
+- Portfolio Website: Responsive website using HTML, CSS, JavaScript
+
+SKILLS
+JavaScript, React, HTML, CSS, Python, Java, SQL, MySQL, Git, PHP,
+Node.js, Bootstrap, REST APIs, Linux, Problem Solving, Teamwork
+
+CERTIFICATIONS
+freeCodeCamp JavaScript Algorithms (2023)
+Google IT Support Certificate (2023)
+
+LANGUAGES
+English: Good | Kinyarwanda: Native | French: Basic

@@ -1,0 +1,43 @@
+CURRICULUM VITAE
+
+Name: Irene Nyiraneza
+Email: irene.nyiraneza@gmail.com
+Phone: +250788009009
+Address: Kigali, Rwanda
+Gender: Female
+
+PROFESSIONAL SUMMARY
+Cybersecurity Specialist with 4 years of experience protecting enterprise systems
+from threats. Expert in penetration testing, network security, and incident response.
+
+EDUCATION
+2015 - 2019: Bachelor's Degree in Information Technology, University of Rwanda
+2020: Certified Ethical Hacker (CEH)
+2021: Master's Degree in Cybersecurity, Carnegie Mellon University Africa
+
+WORK EXPERIENCE
+2021 - 2024: Cybersecurity Analyst at Rwanda Information Society Authority (RISA)
+- Conducted penetration testing on government digital infrastructure
+- Implemented network security policies and firewall configurations
+- Responded to security incidents and performed forensic analysis
+- Developed security awareness training for 500+ government employees
+- Monitored systems using SIEM tools and threat intelligence platforms
+
+2019 - 2021: IT Security Officer at Bank of Kigali
+- Managed network security and access control systems
+- Performed vulnerability assessments and risk analysis
+- Implemented data encryption and backup procedures
+
+SKILLS
+Network Security, Penetration Testing, Ethical Hacking, Firewalls, Linux, Python,
+Bash, SQL, Risk Assessment, Incident Response, SIEM, Cryptography, AWS Security,
+Docker, Kubernetes, Git, Cybersecurity, Forensics, Compliance, ISO 27001
+
+CERTIFICATIONS
+Certified Ethical Hacker (2020)
+Certified Information Systems Security Professional (2021)
+CompTIA Security+ (2022)
+Cisco Certified Network Associate (2023)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Good

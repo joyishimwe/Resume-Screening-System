@@ -4,42 +4,47 @@
     "Software Engineer",
     "Web Developer"
   ],
-  "accuracy": 99.3,
-  "cv_mean": 98.9,
-  "cv_std": 0.6,
+  "accuracy": 99.6,
+  "cv_mean": 99.3,
+  "cv_std": 0.3,
   "cv_scores": [
-    98.8,
-    99.3,
-    97.9,
-    99.3,
-    99.3
+    99.4,
+    99.1,
+    98.9,
+    99.8,
+    99.4,
+    99.1,
+    98.9,
+    98.9,
+    99.1,
+    100.0
   ],
-  "n_features": 5000,
+  "n_features": 2000,
   "n_estimators": 200,
-  "n_train": 1680,
-  "n_test": 420,
+  "n_train": 3727,
+  "n_test": 932,
   "n_total": 2100,
   "shortlist_stats": {
     "Software Engineer": {
-      "accuracy": 73.6,
+      "accuracy": 66.4,
       "n_total": 700,
-      "n_shortlist": 325,
-      "n_reject": 375,
-      "threshold": 0.203
+      "n_shortlist": 366,
+      "n_reject": 334,
+      "threshold": 0.3
     },
     "Data Scientist": {
-      "accuracy": 62.1,
+      "accuracy": 86.4,
       "n_total": 700,
-      "n_shortlist": 320,
-      "n_reject": 380,
-      "threshold": 0.212
+      "n_shortlist": 319,
+      "n_reject": 381,
+      "threshold": 0.326
     },
     "Web Developer": {
-      "accuracy": 73.6,
+      "accuracy": 90.7,
       "n_total": 700,
-      "n_shortlist": 326,
-      "n_reject": 374,
-      "threshold": 0.203
+      "n_shortlist": 324,
+      "n_reject": 376,
+      "threshold": 0.3
     }
   },
   "skill_keywords": {

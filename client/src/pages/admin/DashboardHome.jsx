@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getUsers, getJobs, getApplications } from '../../api'
+import { IconBriefcase, IconUser, IconUsers, IconCheckCircle } from '../../components/Icons'
 
 export default function DashboardHome() {
   const [stats,   setStats]   = useState({ totalJobs: 0, totalCandidates: 0, totalRecruiters: 0, shortlisted: 0 })
@@ -9,7 +10,8 @@ export default function DashboardHome() {
   useEffect(() => {
     Promise.all([getUsers(), getJobs(), getApplications()])
       .then(([u, j, a]) => {
-        setUsers(u.slice(0, 5))
+        // Show only recruiters in the recent users table
+        setUsers(u.filter(x => x.role === 'recruiter').slice(0, 5))
         setStats({
           totalJobs:       j.length,
           totalCandidates: u.filter(x => x.role === 'candidate').length,
@@ -22,10 +24,10 @@ export default function DashboardHome() {
   }, [])
 
   const statCards = [
-    { label: 'Total Jobs',       value: stats.totalJobs,       icon: '💼', color: '#1a73e8' },
-    { label: 'Total Candidates', value: stats.totalCandidates, icon: '👤', color: '#34a853' },
-    { label: 'Recruiters',       value: stats.totalRecruiters, icon: '🧑‍💼', color: '#9c27b0' },
-    { label: 'Shortlisted',      value: stats.shortlisted,     icon: '✅', color: '#fbbc04' },
+    { label: 'Total Jobs',       value: stats.totalJobs,       Icon: IconBriefcase, color: '#e85d4c' },
+    { label: 'Total Candidates', value: stats.totalCandidates, Icon: IconUser,      color: '#0d7a5f' },
+    { label: 'Recruiters',       value: stats.totalRecruiters, Icon: IconUsers,     color: '#d14f3f' },
+    { label: 'Shortlisted',      value: stats.shortlisted,     Icon: IconCheckCircle,color: '#0d7a5f' },
   ]
 
   return (
@@ -34,7 +36,7 @@ export default function DashboardHome() {
       <div className="stats-grid">
         {statCards.map(s => (
           <div className="stat-card" key={s.label}>
-            <div className="stat-icon" style={{ background: s.color + '20', color: s.color }}>{s.icon}</div>
+            <div className="stat-icon" style={{ background: s.color + '20', color: s.color }}><s.Icon size={22} /></div>
             <div className="stat-info"><span className="stat-value">{s.value}</span><span className="stat-label">{s.label}</span></div>
           </div>
         ))}

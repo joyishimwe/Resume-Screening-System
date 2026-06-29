@@ -1,7 +1,23 @@
 ﻿import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import "./Welcome.css"
-import { loginUser, loginCandidate, registerCandidate, getJobs } from "../api"
+import { registerCandidate, getJobs } from "../api"
+import { SignInForm } from "../components/SignInForm"
+import {
+  IconClose,
+  IconBriefcase,
+  IconMapPin,
+  IconGraduation,
+  IconClock,
+  IconCalendar,
+  IconChevronRight,
+  IconSearch,
+  IconCheckCircle,
+  IconLayers,
+  IconUser,
+  IconBell,
+} from "../components/Icons"
+import { NavBrand, SiteFooter } from "../components/Logo"
 
 const EDU_OPTIONS = [
   { value: "high_school", label: "High School" },
@@ -10,24 +26,34 @@ const EDU_OPTIONS = [
   { value: "master",      label: "Master Degree" },
   { value: "phd",         label: "PhD" },
 ]
-const EDU_LABEL = { high_school:"High School", diploma:"Diploma", bachelor:"Bachelor Degree", master:"Master Degree", phd:"PhD" }
-const EDU_RANK  = { high_school:1, diploma:2, bachelor:3, master:4, phd:5 }
+const EDU_LABEL = { high_school:"High School", diploma:"Diploma", bachelor:"Bachelor Degree", master:"Master Degree", phd:"PhD", a2:"A2" }
+const EDU_RANK  = { high_school:1, a2:2, diploma:2, bachelor:3, master:4, phd:5 }
 const daysLeft  = (d) => Math.ceil((new Date(d) - new Date()) / 86400000)
+
+const JOB_TYPE_LABEL = {
+  full_time: "Full time",
+  part_time: "Part time",
+  contract: "Contract",
+  internship: "Internship",
+}
+
+const ROLE_HOME = {
+  admin: "/admin/dashboard",
+  recruiter: "/recruiter/dashboard",
+  candidate: "/candidate/dashboard",
+}
 
 export default function Welcome() {
   const navigate = useNavigate()
   const [jobs,     setJobs]     = useState([])
+  const [jobSearch, setJobSearch] = useState("")
+  const [jobType, setJobType] = useState("all")
+  const [jobEducation, setJobEducation] = useState("all")
   const [modal,    setModal]    = useState(null)
   const [jobModal, setJobModal] = useState(null)
   const [regStep,  setRegStep]  = useState(1)
   const [pendingJob, setPendingJob] = useState(null)
-  const [staffForm,      setStaffForm]      = useState({ email:"", password:"", role:"" })
-  const [candidateForm,  setCandidateForm]  = useState({ email:"", password:"" })
-  const [staffError,     setStaffError]     = useState("")
-  const [candidateError, setCandidateError] = useState("")
-  const [showStaffPw,    setShowStaffPw]    = useState(false)
-  const [showCandPw,     setShowCandPw]     = useState(false)
-  const emptyReg = { full_name:"", email:"", phone:"", password:"", confirm_password:"", gender:"", education:"", skills:"", experience:"" }
+  const emptyReg = { full_name:"", email:"", phone:"", password:"", confirm_password:"", gender:"", education:"", field_of_study:"" }
   const [regForm,   setRegForm]   = useState(emptyReg)
   const [regErrors, setRegErrors] = useState({})
   const [regDone,   setRegDone]   = useState(false)
@@ -36,36 +62,45 @@ export default function Welcome() {
     getJobs().then(data => setJobs(data.filter(j => j.status === "open"))).catch(console.error)
   }, [])
 
-  const closeModal = () => { setModal(null); setRegStep(1); setRegDone(false); setStaffError(""); setCandidateError("") }
+  const availableTypes = [...new Set(jobs.map(j => j.job_type).filter(Boolean))]
+  const availableEducation = [...new Set(jobs.map(j => j.required_education).filter(Boolean))]
+  const visibleJobs = jobs.filter(job => {
+    const search = jobSearch.trim().toLowerCase()
+    const searchable = [
+      job.title,
+      job.location,
+      job.description,
+      job.required_skills,
+      JOB_TYPE_LABEL[job.job_type] || job.job_type,
+      EDU_LABEL[job.required_education] || job.required_education,
+    ].filter(Boolean).join(" ").toLowerCase()
+    const matchesSearch = !search || searchable.includes(search)
+    const matchesType = jobType === "all" || job.job_type === jobType
+    const matchesEducation = jobEducation === "all" || job.required_education === jobEducation
+    return matchesSearch && matchesType && matchesEducation
+  })
+  const closingSoon = jobs.filter(job => {
+    const days = daysLeft(job.deadline)
+    return days >= 0 && days <= 7
+  }).length
+  const locationCount = new Set(jobs.map(j => j.location).filter(Boolean)).size
 
-  const handleStaffLogin = async (e) => {
-    e.preventDefault()
-    if (!staffForm.role) { setStaffError("Please select your role."); return }
-    try {
-      const { token, user } = await loginUser(staffForm.email, staffForm.password, staffForm.role)
-      localStorage.setItem("irs_token", token)
-      localStorage.setItem("irs_user", JSON.stringify(user))
-      navigate(user.role === "admin" ? "/admin/dashboard" : "/recruiter/dashboard")
-    } catch (err) {
-      setStaffError(err.message)
+  const closeModal = () => { setModal(null); setRegStep(1); setRegDone(false) }
+
+  const openSignIn = () => setModal("signin")
+
+  const handleSignInSuccess = (user) => {
+    closeModal()
+    setJobModal(null)
+    if (user.role === "candidate") {
+      navigate(pendingJob ? "/candidate/jobs" : ROLE_HOME.candidate)
+    } else {
+      navigate(ROLE_HOME[user.role] || "/")
     }
+    setPendingJob(null)
   }
 
-  const handleCandidateLogin = async (e) => {
-    e.preventDefault()
-    if (!candidateForm.email || !candidateForm.password) { setCandidateError("Enter email and password."); return }
-    try {
-      const { token, user } = await loginCandidate(candidateForm.email, candidateForm.password)
-      localStorage.setItem("irs_token", token)
-      localStorage.setItem("irs_user", JSON.stringify(user))
-      navigate(pendingJob ? "/candidate/jobs" : "/candidate/dashboard")
-      setPendingJob(null)
-    } catch (err) {
-      setCandidateError(err.message)
-    }
-  }
-
-  const handleApplyClick = (job) => { setPendingJob(job); setJobModal(null); navigate("/login?role=candidate") }
+  const handleApplyClick = (job) => { setPendingJob(job); setJobModal(null); setModal("signin") }
 
   const validateStep1 = () => {
     const e = {}
@@ -81,7 +116,7 @@ export default function Welcome() {
   const validateStep2 = () => {
     const e = {}
     if (!regForm.education) e.education = "Required"
-    if (!regForm.skills.trim()) e.skills = "Enter at least one skill"
+    if (!regForm.field_of_study) e.field_of_study = "Required"
     return e
   }
   const nextRegStep = () => {
@@ -106,10 +141,10 @@ export default function Welcome() {
     if (stored.role !== "candidate") {
       return (
         <div className="jd-action">
-          <div className="ai-notice" style={{ marginBottom:14 }}>Login or create an account to apply.</div>
-          <div style={{ display:"flex", gap:10 }}>
-            <button className="btn-login" style={{ background:"#34a853" }} onClick={() => handleApplyClick(job)}>Login to Apply</button>
-            <button className="btn-login" style={{ background:"#5f6368" }} onClick={() => { setJobModal(null); setModal("register") }}>Create Account</button>
+          <div className="notice-box">Sign in or create an account to apply for this role.</div>
+          <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
+            <button type="button" className="lp-btn-primary" onClick={() => handleApplyClick(job)}>Sign in to apply</button>
+            <button type="button" className="lp-btn-outline-sm" onClick={() => { setJobModal(null); setModal("register") }}>Create account</button>
           </div>
         </div>
       )
@@ -123,7 +158,7 @@ export default function Welcome() {
       return (
         <div className="jd-action">
           <div className="jd-eligible">You meet the requirements ({score}% skill match).</div>
-          <button className="btn-login" style={{ background:"#34a853" }} onClick={() => { setJobModal(null); navigate("/candidate/jobs") }}>Go to My Matching Jobs</button>
+          <button type="button" className="lp-btn-primary" onClick={() => { setJobModal(null); navigate("/candidate/jobs") }}>View matching jobs</button>
         </div>
       )
     }
@@ -133,7 +168,7 @@ export default function Welcome() {
         <div className="jd-not-eligible">
           <strong>You do not meet the requirements for this job.</strong>
           <ul>
-            {!eduOk && <li>Education required: {EDU_LABEL[job.required_education]} - yours: {EDU_LABEL[stored.education]||"Not set"}</li>}
+            {!eduOk && <li>Education required: {EDU_LABEL[job.required_education]} â€” yours: {EDU_LABEL[stored.education]||"Not set"}</li>}
             {missing.length > 0 && <li>Missing skills: {missing.join(", ")}</li>}
           </ul>
         </div>
@@ -144,173 +179,274 @@ export default function Welcome() {
   return (
     <div className="lp-wrapper">
       <nav className="lp-nav">
-        <div className="lp-nav-brand">IRS</div>
-        <div className="lp-nav-actions">
-          <button className="lp-btn-ghost" onClick={() => navigate("/login?role=admin")}>Staff Login</button>
-          <button className="lp-btn-green" onClick={() => navigate("/login?role=candidate")}>Login</button>
-          <button className="lp-btn-outline-green" onClick={() => setModal("register")}>Create Account</button>
+        <NavBrand onClick={() => navigate('/')} />
+        <div className="lp-nav-links">
+          <button type="button" className="lp-nav-link" onClick={() => navigate("/about")}>About</button>
+          <button type="button" className="lp-btn-text" onClick={openSignIn}>Sign in</button>
+          <button type="button" className="lp-btn-primary" onClick={() => setModal("register")}>Create account</button>
         </div>
       </nav>
-      <section className="lp-hero">
-        <div className="lp-hero-content">
-          <h1>Smarter Hiring Starts Here</h1>
-          <p>The Intelligent Recruitment System uses Machine Learning and NLP to automatically screen resumes and shortlist the best candidates.</p>
-          <div className="lp-hero-btns">
-            <button className="lp-btn-primary" onClick={() => navigate("/register")}>Get Started as Candidate</button>
-            <button className="lp-btn-ghost-dark" onClick={() => navigate("/login")}>Sign In</button>
+
+      <section className="lp-hero-new">
+        <div className="lp-hero-new-inner">
+          <div className="lp-hero-new-left">
+            <h1 className="lp-hero-new-title">
+              AI-Powered Recruitment <span className="lp-hero-new-accent">Made Simple</span>
+            </h1>
+            <p className="lp-hero-new-desc">
+              Automatically analyze resumes, identify qualified candidates, and improve hiring efficiency with intelligent screening technology.
+            </p>
+            <div className="lp-hero-new-btns">
+              <button type="button" className="lp-hero-btn-primary" onClick={() => setModal("register")}>
+                Get started
+              </button>
+              <button type="button" className="lp-hero-btn-ghost" onClick={() => document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" })}>
+                Browse jobs
+              </button>
+            </div>
+          </div></div>
+      </section>
+
+      <section className="lp-section lp-section--jobs" id="jobs">
+        <div className="lp-jobs-header">
+          <div>
+            {/*<span className="lp-section-kicker">Live openings</span>*/}
+            <h2 className="lp-section-title">Open positions</h2>
+            {/*
+            <p className="lp-section-sub">
+              {jobs.length > 0
+                ? `${visibleJobs.length} of ${jobs.length} ${jobs.length === 1 ? "role" : "roles"} shown. Search by title, skill, location, or requirement.`
+                : "New roles are posted regularly. Check back for updates."}
+            </p>
+          </div>
+          <div className="lp-jobs-stats" aria-label="Open positions summary">
+            
+            <div className="lp-jobs-stat">
+              <strong>{jobs.length}</strong>
+              <span>Open roles</span>
+            </div>
+            <div className="lp-jobs-stat">
+              <strong>{locationCount || "Any"}</strong>
+              <span>Locations</span>
+            </div>
+            <div className="lp-jobs-stat">
+              <strong>{closingSoon}</strong>
+              <span>Closing soon</span>
+            </div>
+            */}
           </div>
         </div>
-      </section>
-      <section className="lp-section">
-        <h2 className="lp-section-title">Open Job Positions</h2>
-        <p className="lp-section-sub">Click any job to view details. Login or create an account to apply.</p>
+
+        <div className="lp-jobs-toolbar">
+          <label className="lp-job-search">
+            <IconSearch size={18} />
+            <input
+              value={jobSearch}
+              onChange={e => setJobSearch(e.target.value)}
+              placeholder="Search jobs, skills, or locations"
+            />
+          </label>
+          <select value={jobType} onChange={e => setJobType(e.target.value)} aria-label="Filter by job type">
+            <option value="all">All job types</option>
+            {availableTypes.map(type => (
+              <option key={type} value={type}>{JOB_TYPE_LABEL[type] || type.replace("_", " ")}</option>
+            ))}
+          </select>
+          <select value={jobEducation} onChange={e => setJobEducation(e.target.value)} aria-label="Filter by education">
+            <option value="all">All education levels</option>
+            {availableEducation.map(edu => (
+              <option key={edu} value={edu}>{EDU_LABEL[edu] || edu}</option>
+            ))}
+          </select>
+        </div>
+
         {jobs.length === 0 ? (
-          <p style={{ textAlign:"center", color:"#9aa0a6", padding:"40px 0" }}>No open positions at the moment.</p>
+          <p className="lp-empty">No open positions at the moment. Check back soon.</p>
+        ) : visibleJobs.length === 0 ? (
+          <p className="lp-empty">No roles match those filters. Try a broader search.</p>
         ) : (
           <div className="pub-jobs-grid">
-            {jobs.map(job => {
+            {visibleJobs.map(job => {
               const days = daysLeft(job.deadline)
               const skills = job.required_skills ? job.required_skills.split(",").map(s=>s.trim()) : []
               return (
-                <div className="pub-job-card" key={job.id} onClick={() => setJobModal(job)}>
+                <article className="pub-job-card" key={job.id} onClick={() => setJobModal(job)}>
                   <div className="pub-job-top">
-                    <div><h3>{job.title}</h3><span className="pub-job-type">{job.job_type ? job.job_type.replace("_"," ") : ""}</span></div>
-                    <span className={days > 0 ? "badge badge-success" : "badge badge-danger"}>{days > 0 ? days+"d left" : "Closed"}</span>
+                    <div>
+                      <h3>{job.title}</h3>
+                      <span className="pub-job-type">{JOB_TYPE_LABEL[job.job_type] || job.job_type?.replace("_", " ") || "Role"}</span>
+                    </div>
+                    <span className={days > 0 ? "badge badge-success" : "badge badge-danger"}>
+                      {days > 0 ? `${days}d left` : "Closed"}
+                    </span>
                   </div>
                   <div className="pub-job-meta">
-                    <span>{job.location}</span>
-                    <span>{EDU_LABEL[job.required_education]||job.required_education}</span>
-                    <span>{job.required_experience}+ yrs exp</span>
+                    {job.location && (
+                      <span className="pub-job-meta-item">
+                        <IconMapPin size={16} />
+                        {job.location}
+                      </span>
+                    )}
+                    {/*
+                    <span className="pub-job-meta-item">
+                      <IconGraduation size={16} />
+                      {EDU_LABEL[job.required_education] || job.required_education || "Any education"}
+                    </span>
+                    <span className="pub-job-meta-item">
+                      <IconBriefcase size={16} />
+                      {job.required_experience}+ years experience
+                    </span>
+                  
+                  */}
                   </div>
                   <div className="pub-job-skills">
-                    {skills.slice(0,4).map(s => <span key={s} className="pub-skill-tag">{s}</span>)}
-                    {skills.length > 4 && <span className="pub-skill-more">+{skills.length-4}</span>}
+                    {/*}
+                    {skills.slice(0, 4).map(s => <span key={s} className="pub-skill-tag">{s}</span>)}
+                    */}
+                    {skills.length > 4 && <span className="pub-skill-more">+{skills.length - 4} View more</span>}
                   </div>
                   <div className="pub-job-footer">
-                    <span className="pub-deadline">Deadline: {job.deadline ? job.deadline.split("T")[0] : ""}</span>
-                    <button className="pub-apply-btn" onClick={e => { e.stopPropagation(); handleApplyClick(job) }}>Apply Now</button>
+                    <span className="pub-deadline">
+                      <IconCalendar size={14} />
+                      {job.deadline ? job.deadline.split("T")[0] : "â€”"}
+                    </span>
+                    <button
+                      type="button"
+                      className="pub-apply-btn"
+                      onClick={e => { e.stopPropagation(); handleApplyClick(job) }}
+                    >
+                      Apply
+                      <IconChevronRight size={14} />
+                    </button>
                   </div>
-                </div>
+                </article>
               )
             })}
           </div>
         )}
       </section>
-      <footer className="lp-footer">
-        <div className="lp-footer-links">
-          <span onClick={() => navigate("/about")} className="lp-footer-link">About Us</span>
-          <span className="lp-footer-sep">.</span>
-          <span onClick={() => navigate("/login?role=admin")} className="lp-footer-link">Staff Login</span>
-          <span className="lp-footer-sep">.</span>
-          <span onClick={() => navigate("/login?role=candidate")} className="lp-footer-link">Candidate Login</span>
-        </div>
-        <p>IRS - Intelligent Recruitment System - INES Ruhengeri 2026</p>
-      </footer>
+
+      <SiteFooter />
+
       {(modal || jobModal) && (
         <div className="modal-overlay" onClick={() => { closeModal(); setJobModal(null) }}>
-          {modal === "staff-login" && (
-            <div className="lp-modal" onClick={e => e.stopPropagation()}>
-              <button className="lp-modal-close" onClick={closeModal}>X</button>
-              <h3>Staff Login</h3>
-              <p className="lp-modal-sub">Admin and Recruiter access</p>
-              {staffError && <div className="login-error">{staffError}</div>}
-              <form onSubmit={handleStaffLogin} className="lp-modal-form">
-                <div className="form-group">
-                  <label>I am a</label>
-                  <div className="role-selector">
-                    <button type="button" className={staffForm.role==="admin" ? "role-btn role-btn-active" : "role-btn"} onClick={() => { setStaffForm({...staffForm,role:"admin"}); setStaffError("") }}>Admin</button>
-                    <button type="button" className={staffForm.role==="recruiter" ? "role-btn role-btn-active" : "role-btn"} onClick={() => { setStaffForm({...staffForm,role:"recruiter"}); setStaffError("") }}>Recruiter</button>
-                  </div>
-                </div>
-                <div className="form-group"><label>Email</label><input type="email" value={staffForm.email} onChange={e => { setStaffForm({...staffForm,email:e.target.value}); setStaffError("") }} placeholder="you@example.com" /></div>
-                <div className="form-group">
-                  <label>Password</label>
-                  <div className="password-field">
-                    <input type={showStaffPw ? "text" : "password"} value={staffForm.password} onChange={e => { setStaffForm({...staffForm,password:e.target.value}); setStaffError("") }} placeholder="Password" />
-                    <button type="button" className="toggle-pw" onClick={() => setShowStaffPw(!showStaffPw)}>{showStaffPw ? "Hide" : "Show"}</button>
-                  </div>
-                </div>
-                <button type="submit" className="btn-login">Sign In</button>
-              </form>
-            </div>
-          )}
-          {modal === "candidate-login" && (
-            <div className="lp-modal" onClick={e => e.stopPropagation()}>
-              <button className="lp-modal-close" onClick={closeModal}>X</button>
-              <h3>Candidate Login</h3>
-              <p className="lp-modal-sub">Sign in to view matching jobs and apply</p>
-              {candidateError && <div className="login-error">{candidateError}</div>}
-              <form onSubmit={handleCandidateLogin} className="lp-modal-form">
-                <div className="form-group"><label>Email</label><input type="email" value={candidateForm.email} onChange={e => { setCandidateForm({...candidateForm,email:e.target.value}); setCandidateError("") }} placeholder="you@gmail.com" /></div>
-                <div className="form-group">
-                  <label>Password</label>
-                  <div className="password-field">
-                    <input type={showCandPw ? "text" : "password"} value={candidateForm.password} onChange={e => { setCandidateForm({...candidateForm,password:e.target.value}); setCandidateError("") }} placeholder="Password" />
-                    <button type="button" className="toggle-pw" onClick={() => setShowCandPw(!showCandPw)}>{showCandPw ? "Hide" : "Show"}</button>
-                  </div>
-                </div>
-                <button type="submit" className="btn-login" style={{ background:"#34a853" }}>Sign In</button>
-              </form>
-              <p className="lp-modal-footer">No account? <span onClick={() => { setModal("register"); setRegStep(1) }}>Create one</span></p>
+          {modal === "signin" && (
+            <div className="lp-modal lp-modal--signin" onClick={e => e.stopPropagation()}>
+              <SignInForm
+                onClose={closeModal}
+                onSuccess={handleSignInSuccess}
+                redirectOnSuccess={false}
+                onSwitchToRegister={() => { setModal("register"); setRegStep(1) }}
+              />
             </div>
           )}
           {modal === "register" && (
             <div className="lp-modal" onClick={e => e.stopPropagation()}>
-              <button className="lp-modal-close" onClick={closeModal}>X</button>
-              <h3>Create Candidate Account</h3>
+              <button type="button" className="lp-modal-close" onClick={closeModal} aria-label="Close">
+                <IconClose size={18} />
+              </button>
+              <h3>Create candidate account</h3>
               <p className="lp-modal-sub">Step {regStep} of 2</p>
               {regErrors.submit && <div className="login-error">{regErrors.submit}</div>}
               {regDone ? (
                 <div>
-                  <div className="alert alert-success">Account created! You can now sign in.</div>
-                  <button className="btn-login" style={{ background:"#34a853", width:"100%", marginTop:12 }} onClick={() => { navigate("/login?role=candidate"); setRegDone(false); setRegStep(1) }}>Go to Login</button>
+                  <div className="alert alert-success">Account created. You can sign in now.</div>
+                  <button type="button" className="btn-login" style={{ marginTop: 12 }} onClick={() => { setRegDone(false); setRegStep(1); setModal("signin") }}>Go to sign in</button>
                 </div>
               ) : (
                 <form onSubmit={regStep===1 ? (e)=>{ e.preventDefault(); nextRegStep() } : handleRegister} className="lp-modal-form">
                   {regStep===1 && (
                     <>
                       <div className="form-row-2">
-                        <div className="form-group"><label>Full Name</label><input value={regForm.full_name} onChange={e=>setRegForm({...regForm,full_name:e.target.value})} placeholder="Alice Mukamana" />{regErrors.full_name && <span className="field-error">{regErrors.full_name}</span>}</div>
-                        <div className="form-group"><label>Email</label><input type="email" value={regForm.email} onChange={e=>setRegForm({...regForm,email:e.target.value})} placeholder="you@gmail.com" />{regErrors.email && <span className="field-error">{regErrors.email}</span>}</div>
+                        <div className="form-group"><label>Full name</label><input value={regForm.full_name} onChange={e=>setRegForm({...regForm,full_name:e.target.value})} placeholder="Your full name" />{regErrors.full_name && <span className="field-error">{regErrors.full_name}</span>}</div>
+                        <div className="form-group"><label>Email</label><input type="email" value={regForm.email} onChange={e=>setRegForm({...regForm,email:e.target.value})} placeholder="you@example.com" />{regErrors.email && <span className="field-error">{regErrors.email}</span>}</div>
                       </div>
                       <div className="form-row-2">
-                        <div className="form-group"><label>Phone</label><input value={regForm.phone} onChange={e=>setRegForm({...regForm,phone:e.target.value})} placeholder="+250788000000" />{regErrors.phone && <span className="field-error">{regErrors.phone}</span>}</div>
+                        <div className="form-group"><label>Phone</label><input value={regForm.phone} onChange={e=>setRegForm({...regForm,phone:e.target.value})} placeholder="+250..." />{regErrors.phone && <span className="field-error">{regErrors.phone}</span>}</div>
                         <div className="form-group"><label>Gender</label><select value={regForm.gender} onChange={e=>setRegForm({...regForm,gender:e.target.value})}><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div>
                       </div>
                       <div className="form-row-2">
-                        <div className="form-group"><label>Password</label><input type="password" value={regForm.password} onChange={e=>setRegForm({...regForm,password:e.target.value})} placeholder="Min. 6 chars" />{regErrors.password && <span className="field-error">{regErrors.password}</span>}</div>
-                        <div className="form-group"><label>Confirm Password</label><input type="password" value={regForm.confirm_password} onChange={e=>setRegForm({...regForm,confirm_password:e.target.value})} placeholder="Repeat" />{regErrors.confirm_password && <span className="field-error">{regErrors.confirm_password}</span>}</div>
+                        <div className="form-group"><label>Password</label><input type="password" value={regForm.password} onChange={e=>setRegForm({...regForm,password:e.target.value})} placeholder="Min. 6 characters" />{regErrors.password && <span className="field-error">{regErrors.password}</span>}</div>
+                        <div className="form-group"><label>Confirm password</label><input type="password" value={regForm.confirm_password} onChange={e=>setRegForm({...regForm,confirm_password:e.target.value})} placeholder="Repeat password" />{regErrors.confirm_password && <span className="field-error">{regErrors.confirm_password}</span>}</div>
                       </div>
-                      <button type="submit" className="btn-login" style={{ background:"#34a853" }}>Next</button>
+                      <button type="submit" className="btn-login">Continue</button>
                     </>
                   )}
                   {regStep===2 && (
                     <>
-                      <div className="form-group"><label>Education Level</label><select value={regForm.education} onChange={e=>setRegForm({...regForm,education:e.target.value})}><option value="">Select</option>{EDU_OPTIONS.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>{regErrors.education && <span className="field-error">{regErrors.education}</span>}</div>
-                      <div className="form-group"><label>Skills (comma-separated)</label><input value={regForm.skills} onChange={e=>setRegForm({...regForm,skills:e.target.value})} placeholder="e.g. JavaScript, React, Python" />{regErrors.skills && <span className="field-error">{regErrors.skills}</span>}</div>
-                      <div className="form-group"><label>Years of Experience</label><input type="number" min="0" value={regForm.experience} onChange={e=>setRegForm({...regForm,experience:e.target.value})} placeholder="e.g. 2" /></div>
+                      <div className="form-group">
+                        <label>Education level</label>
+                        <select value={regForm.education} onChange={e=>setRegForm({...regForm,education:e.target.value})}>
+                          <option value="">Select education level</option>
+                          {EDU_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                          <option value="a2">A2 (Advanced Secondary)</option>
+                        </select>
+                        {regErrors.education && <span className="field-error">{regErrors.education}</span>}
+                      </div>
+                      <div className="form-group">
+                        <label>Field of study</label>
+                        <select value={regForm.field_of_study||''} onChange={e=>setRegForm({...regForm,field_of_study:e.target.value})}>
+                          <option value="">Select field of study</option>
+                          <option value="computer_science">Computer Science</option>
+                          <option value="information_technology">Information Technology</option>
+                          <option value="software_engineering">Software Engineering</option>
+                          <option value="data_science">Data Science</option>
+                          <option value="electrical_engineering">Electrical Engineering</option>
+                          <option value="computer_engineering">Computer Engineering</option>
+                          <option value="business_administration">Business Administration</option>
+                          <option value="accounting_finance">Accounting & Finance</option>
+                          <option value="statistics_mathematics">Statistics & Mathematics</option>
+                          <option value="networking_security">Networking & Cybersecurity</option>
+                          <option value="other">Other</option>
+                        </select>
+                        {regErrors.field_of_study && <span className="field-error">{regErrors.field_of_study}</span>}
+                      </div>
                       <div style={{ display:"flex", gap:10 }}>
-                        <button type="button" className="btn-login" style={{ background:"#5f6368", flex:1 }} onClick={() => setRegStep(1)}>Back</button>
-                        <button type="submit" className="btn-login" style={{ background:"#34a853", flex:2 }}>Create Account</button>
+                        <button type="button" className="lp-btn-outline-sm" style={{ flex:1 }} onClick={() => setRegStep(1)}>Back</button>
+                        <button type="submit" className="btn-login" style={{ flex:2 }}>Create account</button>
                       </div>
                     </>
                   )}
                 </form>
               )}
-              <p className="lp-modal-footer">Already have an account? <span onClick={() => { navigate("/login?role=candidate"); setRegStep(1) }}>Sign in</span></p>
+              <p className="lp-modal-footer">Already have an account? <span onClick={() => { setModal("signin"); setRegStep(1) }}>Sign in</span></p>
             </div>
           )}
           {jobModal && !modal && (
-            <div className="lp-modal" style={{ maxWidth:560 }} onClick={e => e.stopPropagation()}>
-              <button className="lp-modal-close" onClick={() => setJobModal(null)}>X</button>
+            <div className="lp-modal" style={{ maxWidth: 520 }} onClick={e => e.stopPropagation()}>
+              <button type="button" className="lp-modal-close" onClick={() => setJobModal(null)} aria-label="Close">
+                <IconClose size={18} />
+              </button>
               <h3>{jobModal.title}</h3>
-              <div className="pub-job-meta" style={{ marginBottom:16 }}>
-                <span>{jobModal.location}</span>
-                <span>Deadline: {jobModal.deadline ? jobModal.deadline.split("T")[0] : ""}</span>
-                <span>{jobModal.required_experience}+ yrs experience</span>
+              <div className="pub-job-meta" style={{ marginBottom: 16 }}>
+                {jobModal.location && (
+                  <span className="pub-job-meta-item"><IconMapPin size={16} />{jobModal.location}</span>
+                )}
+                <span className="pub-job-meta-item">
+                  <IconCalendar size={16} />
+                  Deadline: {jobModal.deadline ? jobModal.deadline.split("T")[0] : "â€”"}
+                </span>
+                <span className="pub-job-meta-item">
+                  <IconClock size={16} />
+                  {jobModal.required_experience}+ years experience
+                </span>
               </div>
-              <div className="jd-section"><span className="jd-label">Required Education</span><span>{EDU_LABEL[jobModal.required_education]||jobModal.required_education}</span></div>
-              <div className="jd-section"><span className="jd-label">Required Skills</span><div className="pub-job-skills">{(jobModal.required_skills||"").split(",").map(s=><span key={s} className="pub-skill-tag">{s.trim()}</span>)}</div></div>
+              <div className="jd-section">
+                <span className="jd-label">Required education</span>
+                <span>{EDU_LABEL[jobModal.required_education] || jobModal.required_education}</span>
+              </div>
+              <div className="jd-section">
+                <span className="jd-label">Required skills</span>
+                <div className="pub-job-skills">
+                  {(jobModal.required_skills||"").split(",").map(s => <span key={s} className="pub-skill-tag">{s.trim()}</span>)}
+                </div>
+              </div>
+              {jobModal.description && (
+                <div className="jd-section">
+                  <span className="jd-label">Description</span>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--lever-text-muted)" }}>{jobModal.description}</p>
+                </div>
+              )}
               {renderEligibility(jobModal)}
             </div>
           )}
@@ -319,5 +455,10 @@ export default function Welcome() {
     </div>
   )
 }
+
+
+
+
+
 
 

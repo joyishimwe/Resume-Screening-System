@@ -82,8 +82,8 @@ export default function AIResults() {
       {/* Pending notice */}
       {apps.filter(a => a.status === 'pending').length > 0 && (
         <div className="ai-notice" style={{ margin: '0 0 20px' }}>
-          ⏳ <strong>{apps.filter(a => a.status === 'pending').length} application{apps.filter(a => a.status === 'pending').length !== 1 ? 's' : ''}</strong> are still pending — the AI model will screen them automatically after each job's deadline passes.
-          You can also trigger screening manually from <strong>Edit Jobs → 🤖 Screen</strong>.
+          <strong>{apps.filter(a => a.status === 'pending').length} application{apps.filter(a => a.status === 'pending').length !== 1 ? 's' : ''}</strong> are still pending — the model will screen them automatically after each job's deadline passes.
+          You can also trigger screening manually from <strong>Edit Jobs → Auto-screen</strong>.
         </div>
       )}
 
@@ -168,7 +168,7 @@ export default function AIResults() {
 
       {/* Footer */}
       <div className="air-footer">
-        Intelligent Recruitment System · Capstone Project · ISHIMWE Josiane · ICT Dept · 2026
+        AI-Powered Resume Screening System · Capstone Project · ISHIMWE Josiane · ICT Dept · 2026
       </div>
     </div>
   )

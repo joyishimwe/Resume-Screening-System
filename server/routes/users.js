@@ -48,14 +48,31 @@ router.post('/', auth(['admin']), async (req, res) => {
 // PUT /api/users/me — update own profile
 router.put('/me', auth(['admin', 'recruiter']), async (req, res) => {
   const { full_name, email, phone, department } = req.body
+  if (!full_name?.trim()) return res.status(400).json({ message: 'Full name is required.' })
+  if (!email?.trim())     return res.status(400).json({ message: 'Email is required.' })
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+    return res.status(400).json({ message: 'Enter a valid email address.' })
   try {
+    // Verify user exists
+    const [userCheck] = await pool.query('SELECT id FROM users WHERE id=?', [req.user.id])
+    if (!userCheck.length) return res.status(404).json({ message: 'User account not found.' })
+
+    // Check email not taken by another user
+    const [existing] = await pool.query(
+      'SELECT id FROM users WHERE email = ? AND id != ?', [email.trim().toLowerCase(), req.user.id]
+    )
+    if (existing.length) return res.status(409).json({ message: 'That email is already in use.' })
+
     await pool.query(
       'UPDATE users SET full_name=?, email=?, phone=?, department=? WHERE id=?',
-      [full_name, email, phone, department, req.user.id]
+      [full_name.trim(), email.trim().toLowerCase(), phone?.trim() || null, department?.trim() || null, req.user.id]
     )
+    await log('profile_updated', 'user', req.user.id, req.user.id, req.user.role,
+      `${req.user.role} id=${req.user.id} updated their profile`)
     res.json({ message: 'Profile updated.' })
   } catch (err) {
-    res.status(500).json({ message: 'Server error.' })
+    console.error('Update profile error:', err.message, err.code)
+    res.status(500).json({ message: err.message || 'Server error.' })
   }
 })
 
@@ -65,8 +82,9 @@ router.put('/me/password', auth(['admin', 'recruiter']), async (req, res) => {
   if (!old_password || !new_password) {
     return res.status(400).json({ message: 'old_password and new_password are required.' })
   }
-  if (new_password.length < 6) {
-    return res.status(400).json({ message: 'New password must be at least 6 characters.' })
+  const strongPw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/
+  if (!strongPw.test(new_password)) {
+    return res.status(400).json({ message: 'Password must be at least 8 characters and include uppercase, lowercase, number, and special character.' })
   }
   try {
     const [rows] = await pool.query('SELECT password_hash FROM users WHERE id=?', [req.user.id])
@@ -75,6 +93,8 @@ router.put('/me/password', auth(['admin', 'recruiter']), async (req, res) => {
     if (!match) return res.status(401).json({ message: 'Current password is incorrect.' })
     const hash = await bcrypt.hash(new_password, 10)
     await pool.query('UPDATE users SET password_hash=? WHERE id=?', [hash, req.user.id])
+    await log('password_changed', 'user', req.user.id, req.user.id, req.user.role,
+      `${req.user.role} id=${req.user.id} changed their password`)
     res.json({ message: 'Password changed.' })
   } catch (err) {
     res.status(500).json({ message: 'Server error.' })

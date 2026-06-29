@@ -1,163 +1,183 @@
 import { useNavigate } from 'react-router-dom'
 import './About.css'
 import './Welcome.css'
+import { NavBrand, SiteFooter } from '../components/Logo'
+import {
+  IconChevronRight,
+  IconCheckCircle,
+  IconClock,
+  IconUsers,
+  IconBriefcase,
+  IconFileText,
+  IconLayers,
+  IconLock,
+  IconMail,
+  IconUpload,
+  IconGraduation,
+} from '../components/Icons'
+
+const HIGHLIGHTS = [
+  { Icon: IconCheckCircle, title: 'Automated screening', desc: 'Applications reviewed when job deadlines close' },
+  { Icon: IconUsers, title: 'Role-based access', desc: 'Separate workflows for admins, recruiters, and candidates' },
+  { Icon: IconClock, title: 'Faster turnaround', desc: 'Recruiters receive ranked results without manual sorting' },
+  { Icon: IconGraduation, title: 'Requirement matching', desc: 'Skills and education compared to each job posting' },
+]
+
+const TECH_STACK = [
+  { layer: 'Frontend', Icon: IconLayers, tech: 'React + Vite', desc: 'Component-based UI with React Router and Vite' },
+  { layer: 'Backend', Icon: IconBriefcase, tech: 'Node.js + Express', desc: 'REST API for auth, uploads, jobs, and applications' },
+  { layer: 'Database', Icon: IconFileText, tech: 'MySQL', desc: 'Stores users, jobs, applications, and screening records' },
+  { layer: 'Text extract', Icon: IconUpload, tech: 'pdf-parse + mammoth', desc: 'Reads text from uploaded PDF and DOCX resumes' },
+  { layer: 'Screening', Icon: IconCheckCircle, tech: 'Random Forest + TF-IDF', desc: 'Classifies resumes against job requirements' },
+  { layer: 'ML API', Icon: IconLayers, tech: 'Python + Flask', desc: 'Serves the screening model to the backend' },
+  { layer: 'Auth', Icon: IconLock, tech: 'JWT + bcrypt', desc: 'Secure sign-in with hashed passwords and role checks' },
+  { layer: 'Email', Icon: IconMail, tech: 'Nodemailer', desc: 'Notifies candidates when application status changes' },
+]
+
+const PIPELINE = [
+  { Icon: IconUpload, label: 'Resume uploaded', desc: 'Candidate submits a PDF or DOCX file' },
+  { Icon: IconFileText, label: 'Text extraction', desc: 'System reads and stores resume content' },
+  { Icon: IconGraduation, label: 'Profile matching', desc: 'Skills and education checked against the job' },
+  { Icon: IconLayers, label: 'Screening', desc: 'Model scores each application after the deadline' },
+  { Icon: IconCheckCircle, label: 'Shortlist decision', desc: 'Status set to shortlisted or not shortlisted' },
+  { Icon: IconMail, label: 'Notification', desc: 'Candidate receives an in-app and email update' },
+]
 
 export default function About() {
   const navigate = useNavigate()
 
   return (
-    <div className="about-wrapper">
-
-      {/* Navbar */}
-      <nav className="lp-nav" style={{ background: '#fff', borderBottom: '1px solid #e0e0e0' }}>
-        <div className="lp-nav-brand" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-          🎯 <span>IRS</span>
+    <div className="lp-wrapper about-page">
+      <nav className="lp-nav">
+        <NavBrand onClick={() => navigate('/')} />
+        <div className="lp-nav-links">
+          <button type="button" className="lp-btn-text" onClick={() => navigate('/')}>
+            Back to home
+          </button>
+          <button type="button" className="lp-btn-primary" onClick={() => navigate('/login?role=candidate')}>
+            Sign in
+          </button>
         </div>
-        <button className="lp-btn-ghost" onClick={() => navigate('/')}>← Back to Home</button>
       </nav>
 
-      {/* Hero */}
-      <section className="about-hero">
-        <span className="lp-badge">About the System</span>
-        <h1>Intelligent Recruitment System</h1>
-        <p>
-          An AI-powered capstone project developed at INES Ruhengeri, designed to automate
-          resume screening and eliminate bias in the hiring process.
-        </p>
-      </section>
-
-      {/* What is IRS */}
-      <section className="about-section">
-        <div className="about-two-col">
-          <div>
-            <h2>What is IRS?</h2>
+      <section className="about-hero lp-hero--compact">
+        <div className="lp-hero-inner lp-hero-inner--compact">
+          <div className="lp-hero-content">
+            <p className="about-eyebrow">About RSS</p>
+            <h1>Resume Screening System</h1>
             <p>
-              The Intelligent Recruitment System (IRS) is a web-based application that uses
-              Machine Learning (ML) and Natural Language Processing (NLP) to automatically
-              screen job applicants' resumes after the application deadline.
+              A recruitment platform built at Musanze College to help organizations post jobs,
+              collect applications, and screen candidates after deadlines.
             </p>
-            <p>
-              Instead of relying on manual review — which is slow, inconsistent, and prone to
-              unconscious bias — IRS extracts key information from each resume (skills, education,
-              experience) and compares it against the job requirements to produce a binary decision:
-              <strong> Shortlisted</strong> or <strong>Not Shortlisted</strong>.
-            </p>
-            <p>
-              The system serves three types of users: Admins who manage the platform, Recruiters
-              who post jobs and view results, and Candidates who apply and receive notifications.
-            </p>
-          </div>
-          <div className="about-highlight-box">
-            <div className="about-stat"><span>🤖</span><strong>AI-Powered</strong><p>ML + NLP for resume analysis</p></div>
-            <div className="about-stat"><span>⚖️</span><strong>Unbiased</strong><p>No human judgment in screening</p></div>
-            <div className="about-stat"><span>⚡</span><strong>Fast</strong><p>Hundreds of resumes in seconds</p></div>
-            <div className="about-stat"><span>🎯</span><strong>Accurate</strong><p>Skill & education matching</p></div>
           </div>
         </div>
       </section>
 
-      {/* Problem & Solution */}
+      <section className="about-section">
+        <div className="about-inner">
+          <div className="about-two-col">
+            <div>
+              <h2>What is RSS?</h2>
+              <p>
+                The Resume Screening System (RSS) is a web application that connects recruiters
+                and candidates through a structured hiring workflow.
+              </p>
+              <p>
+                Recruiters publish roles with clear requirements and deadlines. Candidates build
+                a profile, upload a CV, and apply to matching positions. When a posting closes,
+                pending applications are screened and ranked so recruiters can focus on the best fits.
+              </p>
+              <p>
+                The platform supports three roles: administrators manage users and settings,
+                recruiters manage jobs and review applicants, and candidates apply and track outcomes.
+              </p>
+            </div>
+            <div className="about-highlight-box">
+              {HIGHLIGHTS.map(({ Icon, title, desc }) => (
+                <div className="about-stat" key={title}>
+                  <span className="about-stat-icon" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <strong>{title}</strong>
+                  <p>{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="about-section about-alt">
-        <h2 className="about-section-title">Problem &amp; Solution</h2>
-        <div className="about-two-col">
-          <div className="about-problem-card">
-            <h3>❌ The Problem</h3>
-            <ul>
-              <li>Recruiters spend only 6–10 minutes per resume under pressure</li>
-              <li>Manual screening introduces unconscious bias (name, formatting, university)</li>
-              <li>Traditional ATS systems rely on keyword matching and miss qualified candidates</li>
-              <li>High application volumes lead to errors, delays, and increased hiring costs</li>
-              <li>Inconsistent evaluation criteria across hundreds of applications</li>
-            </ul>
-          </div>
-          <div className="about-solution-card">
-            <h3>✅ Our Solution</h3>
-            <ul>
-              <li>NLP extracts skills, education, and experience from any resume format</li>
-              <li>ML classifier objectively scores and shortlists candidates</li>
-              <li>Sensitive attributes are excluded from the scoring model</li>
-              <li>Candidates only see jobs matching their qualifications</li>
-              <li>Automated notifications delivered immediately after screening</li>
-            </ul>
+        <div className="about-inner">
+          <h2 className="about-section-title">Problem and solution</h2>
+          <div className="about-two-col">
+            <div className="about-problem-card">
+              <h3>The challenge</h3>
+              <ul>
+                <li>High application volumes slow down manual resume review</li>
+                <li>Inconsistent criteria when many CVs are reviewed under time pressure</li>
+                <li>Keyword-only tools can miss qualified candidates</li>
+                <li>Delayed feedback leaves candidates uncertain about their status</li>
+                <li>Recruiters spend significant time on administrative screening tasks</li>
+              </ul>
+            </div>
+            <div className="about-solution-card">
+              <h3>How RSS helps</h3>
+              <ul>
+                <li>Structured job posts with skills, education, and experience requirements</li>
+                <li>Automated screening runs when each job deadline passes</li>
+                <li>Consistent scoring based on resume content and job criteria</li>
+                <li>Candidates see matching roles and track application status</li>
+                <li>Notifications sent when screening results are available</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Technology */}
       <section className="about-section">
-        <h2 className="about-section-title">Technology Stack</h2>
-        <div className="about-tech-grid">
-          {[
-            { layer: 'Frontend',  icon: '⚛️',  tech: 'React + Vite',         desc: 'Fast, component-based UI with React Router for navigation' },
-            { layer: 'Backend',   icon: '🟢',  tech: 'Node.js + Express',    desc: 'RESTful API server handling authentication and data flow' },
-            { layer: 'Database',  icon: '🗄️',  tech: 'MySQL',                desc: 'Relational database storing users, jobs, applications, and results' },
-            { layer: 'NLP',       icon: '📝',  tech: 'spaCy / NLTK',         desc: 'Named Entity Recognition to extract skills, education, experience' },
-            { layer: 'ML Model',  icon: '🤖',  tech: 'Python / scikit-learn', desc: 'Binary classifier (Logistic Regression / SVM) for shortlisting' },
-            { layer: 'Auth',      icon: '🔒',  tech: 'JWT + bcrypt',          desc: 'Secure token-based authentication with hashed passwords' },
-          ].map(t => (
-            <div className="about-tech-card" key={t.layer}>
-              <span className="about-tech-icon">{t.icon}</span>
-              <div>
-                <span className="about-tech-layer">{t.layer}</span>
-                <strong>{t.tech}</strong>
-                <p>{t.desc}</p>
+        <div className="about-inner">
+          <h2 className="about-section-title">Technology stack</h2>
+          <div className="about-tech-grid">
+            {TECH_STACK.map(({ layer, Icon, tech, desc }) => (
+              <article className="about-tech-card" key={layer}>
+                <span className="about-tech-icon" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <div>
+                  <span className="about-tech-layer">{layer}</span>
+                  <strong>{tech}</strong>
+                  <p>{desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-section about-alt">
+        <div className="about-inner">
+          <h2 className="about-section-title">How screening works</h2>
+          <div className="about-pipeline">
+            {PIPELINE.map(({ Icon, label, desc }, i) => (
+              <div className="about-pipe-step" key={label}>
+                <span className="about-pipe-icon" aria-hidden="true">
+                  <Icon size={22} />
+                </span>
+                {i < PIPELINE.length - 1 && (
+                  <span className="about-pipe-arrow" aria-hidden="true">
+                    <IconChevronRight size={16} />
+                  </span>
+                )}
+                <strong>{label}</strong>
+                <p>{desc}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* How screening works */}
-      <section className="about-section about-alt">
-        <h2 className="about-section-title">How AI Screening Works</h2>
-        <div className="about-pipeline">
-          {[
-            { icon: '📤', label: 'Resume Uploaded',       desc: 'Candidate submits PDF or DOCX resume' },
-            { icon: '📄', label: 'Text Extraction',        desc: 'NLP parses and extracts raw text from the document' },
-            { icon: '🔍', label: 'Entity Recognition',     desc: 'NER identifies skills, education level, and years of experience' },
-            { icon: '📊', label: 'Feature Comparison',     desc: 'Extracted features are compared against job requirements' },
-            { icon: '🤖', label: 'ML Classification',      desc: 'Trained model predicts: Shortlisted or Not Shortlisted' },
-            { icon: '🔔', label: 'Candidate Notified',     desc: 'Result is stored and candidate receives instant notification' },
-          ].map((s, i) => (
-            <div className="about-pipe-step" key={i}>
-              <div className="about-pipe-icon">{s.icon}</div>
-              <div className="about-pipe-arrow">{i < 5 ? '→' : ''}</div>
-              <strong>{s.label}</strong>
-              <p>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Project Info */}
-      <section className="about-section">
-        <h2 className="about-section-title">Project Information</h2>
-        <div className="about-info-grid">
-          {[
-            { label: 'Institution',    value: 'INES Ruhengeri' },
-            { label: 'Department',     value: 'ICT — Information Technology' },
-            { label: 'Level',          value: 'Bachelor of Technology (RQF Level 8)' },
-            { label: 'Project Type',   value: 'Capstone Project' },
-            { label: 'Student',        value: 'ISHIMWE Josiane' },
-            { label: 'Reg. Number',    value: '25RP18661' },
-            { label: 'Supervisor',     value: 'UWINEZA Joseph' },
-            { label: 'Co-Supervisor',  value: 'NKURIKIYINKA Grace' },
-            { label: 'Year',           value: 'January 2026, Musanze' },
-            { label: 'Objective',      value: 'Automate resume screening using ML & NLP to improve fairness and efficiency' },
-          ].map(item => (
-            <div className="about-info-row" key={item.label}>
-              <span className="about-info-label">{item.label}</span>
-              <span className="about-info-value">{item.value}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="lp-footer">
-        <p>🎯 Intelligent Recruitment System &nbsp;·&nbsp; INES Ruhengeri, ICT Department &nbsp;·&nbsp; 2026</p>
-        <p style={{ fontSize: 12, marginTop: 4, opacity: 0.6 }}>Powered by Machine Learning &amp; NLP</p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

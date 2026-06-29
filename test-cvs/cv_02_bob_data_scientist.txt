@@ -1,0 +1,41 @@
+CURRICULUM VITAE
+
+Name: Cyussa 
+Email: ishimwejosiane002@gmail@gmail.com
+Phone: +250788002002
+Address: Musanze, Rwanda
+Gender: Male
+
+PROFESSIONAL SUMMARY
+Experienced Data Scientist with 5 years specializing in machine learning, NLP, and predictive analytics.
+Passionate about turning complex data into actionable business insights.
+
+EDUCATION
+2013 - 2017: Bachelor's Degree in Statistics, University of Rwanda
+2019: Master's Degree in Data Science, Carnegie Mellon University Africa, Kigali
+
+WORK EXPERIENCE
+2019 - 2024: Senior Data Scientist at MTN Rwanda, Kigali
+- Built machine learning models for customer churn prediction (92% accuracy)
+- Developed NLP pipelines for sentiment analysis on customer feedback
+- Created data visualization dashboards using Tableau and Power BI
+- Managed large datasets using SQL, Pandas, and Apache Spark
+- Deployed ML models to production using TensorFlow and PyTorch
+
+2017 - 2019: Data Analyst at Bank of Kigali
+- Analyzed financial data and generated monthly reports
+- Built statistical models for credit risk assessment
+- Used Python and R for data analysis and visualization
+
+SKILLS
+Python, R, SQL, Machine Learning, Deep Learning, TensorFlow, PyTorch, Pandas, NumPy,
+NLP, Statistics, Data Analysis, Feature Engineering, Tableau, Power BI, Spark, Kafka,
+Scikit-learn, Keras, Data Visualization, Regression, Classification, Neural Networks
+
+CERTIFICATIONS
+Google Data Analytics Professional Certificate (2020)
+TensorFlow Developer Certificate (2021)
+IBM Data Science Professional Certificate (2022)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Good

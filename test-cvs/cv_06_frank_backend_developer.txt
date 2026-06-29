@@ -1,0 +1,42 @@
+CURRICULUM VITAE
+
+Name: Ishimwe Josiane
+Email: ishimwejosiane002@gmail.com
+Phone: +250789467644
+Address: Rubavu, Rwanda
+Gender: female
+
+PROFESSIONAL SUMMARY
+Backend Software Engineer with 5 years of experience building high-performance APIs
+and microservices. Expert in Java, Spring Boot, and distributed systems.
+
+EDUCATION
+2013 - 2017: Bachelor's Degree in Software Engineering, INES Ruhengeri
+2019: Oracle Java Certification
+
+WORK EXPERIENCE
+2019 - 2024: Senior Backend Engineer at BK TecHouse, Kigali
+- Designed and built microservices architecture for banking platform
+- Developed REST APIs using Java Spring Boot serving 500K+ daily requests
+- Managed PostgreSQL and Redis databases for high-performance caching
+- Implemented message queuing with Apache Kafka for event-driven architecture
+- Led team of 5 backend developers and conducted code reviews
+- Improved API response time by 60% through optimization
+
+2017 - 2019: Java Developer at Rwanda Social Security Board
+- Built enterprise applications using Java and Spring Framework
+- Developed SQL queries and stored procedures for Oracle database
+- Integrated third-party payment APIs and government systems
+
+SKILLS
+Java, Spring Boot, Spring Framework, Microservices, REST APIs, SQL, PostgreSQL,
+MySQL, Oracle, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux, Maven,
+Gradle, JUnit, Mockito, CI/CD, AWS, Agile, Scrum, System Design
+
+CERTIFICATIONS
+Oracle Java Certification (2019)
+Certified Kubernetes Administrator (2021)
+AWS Certified Developer (2022)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Basic

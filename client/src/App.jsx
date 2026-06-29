@@ -16,11 +16,13 @@ import Applicants       from './pages/recruiter/Applicants'
 import EditJobs         from './pages/recruiter/EditJobs'
 import AIResults        from './pages/recruiter/AIResults'
 import ModelVerification from './pages/recruiter/ModelVerification'
+import AdminRegister     from './pages/AdminRegister'
 import Register         from './pages/candidate/Register'
+import ForgotPassword   from './pages/ForgotPassword'
+import ResetPassword    from './pages/ResetPassword'
 import CompleteProfile  from './pages/candidate/CompleteProfile'
 import CandidateLayout  from './pages/candidate/Layout'
 import CandidateDashboard from './pages/candidate/Dashboard'
-import AllJobs          from './pages/candidate/AllJobs'
 import MatchingJobs     from './pages/candidate/MatchingJobs'
 import MyApplications   from './pages/candidate/MyApplications'
 import Notifications    from './pages/candidate/Notifications'
@@ -54,7 +56,10 @@ export default function App() {
         {/* Public */}
         <Route path="/"        element={<Welcome />} />
         <Route path="/login"   element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/register"          element={<Register />} />
+        <Route path="/admin/register"    element={<AdminRegister />} />
+        <Route path="/forgot-password"   element={<ForgotPassword />} />
+        <Route path="/reset-password"    element={<ResetPassword />} />
         <Route path="/about"   element={<About />} />
         <Route path="/candidate/complete-profile"
           element={<ProtectedRoute allowedRole="candidate"><CompleteProfile /></ProtectedRoute>}
@@ -87,7 +92,6 @@ export default function App() {
         <Route path="/candidate" element={<ProtectedRoute allowedRole="candidate"><CandidateLayout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/candidate/dashboard" replace />} />
           <Route path="dashboard"     element={<CandidateDashboard />} />
-          <Route path="all-jobs"      element={<AllJobs />} />
           <Route path="jobs"          element={<MatchingJobs />} />
           <Route path="applications"  element={<MyApplications />} />
           <Route path="notifications" element={<Notifications />} />

@@ -2,9 +2,15 @@ import { useState } from 'react'
 import { postJob } from '../../api'
 
 const empty = {
-  title: '', description: '', required_skills: '',
-  required_experience: '', required_education: '',
-  location: '', job_type: 'full_time', deadline: '',
+  title: '',
+  description: '',
+  required_skills: '',
+  required_experience: '',
+  required_education: '',
+  required_field_of_study: '',
+  location: '',
+  job_type: 'full_time',
+  deadline: '',
 }
 
 export default function PostJob() {
@@ -19,13 +25,12 @@ export default function PostJob() {
 
   const validate = () => {
     const e = {}
-    if (!form.title.trim())             e.title = 'Job title is required'
-    if (!form.description.trim())       e.description = 'Description is required'
-    if (!form.required_skills.trim())   e.required_skills = 'Required skills are needed'
-    if (!form.deadline)                 e.deadline = 'Deadline is required'
-    else {
-      const today = new Date(); today.setHours(0,0,0,0)
-      if (new Date(form.deadline) <= today) e.deadline = 'Deadline must be a future date'
+    if (!form.title.trim()) e.title = 'Job title is required'
+    if (!form.description.trim()) e.description = 'Description is required'
+    if (!form.required_skills.trim()) e.required_skills = 'Required skills are needed'
+    if (!form.deadline) e.deadline = 'Deadline is required'
+    else if (new Date(form.deadline) <= new Date()) {
+      e.deadline = 'Deadline must be a future date and time'
     }
     return e
   }
@@ -33,12 +38,15 @@ export default function PostJob() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     const errs = validate()
-    if (Object.keys(errs).length) { setErrors(errs); return }
+    if (Object.keys(errs).length) {
+      setErrors(errs)
+      return
+    }
     try {
       await postJob(form)
       setSuccess(true)
       setForm(empty)
-      setTimeout(() => setSuccess(false), 3000)
+      setTimeout(() => setSuccess(false), 4000)
     } catch (err) {
       setErrors({ submit: err.message })
     }
@@ -47,23 +55,23 @@ export default function PostJob() {
   return (
     <div className="form-wrapper">
       <div className="form-card">
-        <h3 className="form-title">Post a New Job</h3>
+        <h3 className="form-title">Post a new job</h3>
         <p className="form-subtitle">
-          Once the deadline passes, the AI model will automatically screen and shortlist applicants.
+          Fill in the role details. Applicants can apply until the deadline; screening runs automatically after it closes.
         </p>
 
-        {success && <div className="alert alert-success">✅ Job posted successfully!</div>}
-        {errors.submit && <div className="alert" style={{ background: '#fce8e6', color: '#ea4335' }}>❌ {errors.submit}</div>}
+        {success && <div className="alert alert-success">Job posted successfully.</div>}
+        {errors.submit && <div className="alert alert-error">{errors.submit}</div>}
 
         <form onSubmit={handleSubmit} className="user-form">
           <div className="form-group">
-            <label>Job Title *</label>
+            <label>Job title *</label>
             <input name="title" value={form.title} onChange={handleChange} placeholder="e.g. Software Engineer" />
             {errors.title && <span className="field-error">{errors.title}</span>}
           </div>
 
           <div className="form-group">
-            <label>Job Description *</label>
+            <label>Job description *</label>
             <textarea
               name="description"
               value={form.description}
@@ -75,7 +83,9 @@ export default function PostJob() {
           </div>
 
           <div className="form-group">
-            <label>Required Skills * <span className="hint">(comma-separated)</span></label>
+            <label>
+              Required skills * <span className="hint">(comma-separated)</span>
+            </label>
             <input
               name="required_skills"
               value={form.required_skills}
@@ -87,7 +97,7 @@ export default function PostJob() {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Required Experience (years)</label>
+              <label>Required experience (years)</label>
               <input
                 name="required_experience"
                 type="number"
@@ -98,7 +108,7 @@ export default function PostJob() {
               />
             </div>
             <div className="form-group">
-              <label>Required Education</label>
+              <label>Required education</label>
               <input
                 name="required_education"
                 value={form.required_education}
@@ -114,10 +124,10 @@ export default function PostJob() {
               <input name="location" value={form.location} onChange={handleChange} placeholder="e.g. Kigali, Rwanda" />
             </div>
             <div className="form-group">
-              <label>Job Type</label>
+              <label>Job type</label>
               <select name="job_type" value={form.job_type} onChange={handleChange}>
-                <option value="full_time">Full Time</option>
-                <option value="part_time">Part Time</option>
+                <option value="full_time">Full time</option>
+                <option value="part_time">Part time</option>
                 <option value="contract">Contract</option>
                 <option value="internship">Internship</option>
               </select>
@@ -125,20 +135,18 @@ export default function PostJob() {
           </div>
 
           <div className="form-group">
-            <label>Application Deadline *</label>
-            <input name="deadline" type="date" value={form.deadline} onChange={handleChange} />
+            <label>Application deadline *</label>
+            <input name="deadline" type="datetime-local" value={form.deadline} onChange={handleChange} />
             {errors.deadline && <span className="field-error">{errors.deadline}</span>}
           </div>
 
-          <div className="ai-notice">
-            🤖 After the deadline, the AI model will automatically analyze all submitted resumes
-            and mark each applicant as <strong>Shortlisted</strong> or <strong>Not Shortlisted</strong>.
-            No manual action is required from you.
-          </div>
-
           <div className="form-actions">
-            <button type="button" className="btn-cancel" onClick={() => setForm(empty)}>Clear</button>
-            <button type="submit" className="btn-submit">Post Job</button>
+            <button type="button" className="btn-cancel" onClick={() => setForm(empty)}>
+              Clear
+            </button>
+            <button type="submit" className="btn-submit">
+              Post job
+            </button>
           </div>
         </form>
       </div>

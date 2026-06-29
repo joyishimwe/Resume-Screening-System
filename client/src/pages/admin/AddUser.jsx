@@ -47,19 +47,19 @@ export default function AddUser() {
         <h3 className="form-title">Add New Recruiter</h3>
         <p className="form-subtitle">Create a recruiter account</p>
 
-        {success && <div className="alert alert-success">✅ Recruiter added successfully!</div>}
-        {errors.submit && <div className="alert" style={{ background: '#fce8e6', color: '#ea4335' }}>❌ {errors.submit}</div>}
+        {success && <div className="alert alert-success">Recruiter added successfully!</div>}
+        {errors.submit && <div className="alert" style={{ background: '#fce8e6', color: '#ea4335' }}>{errors.submit}</div>}
 
         <form onSubmit={handleSubmit} className="user-form">
           <div className="form-row">
             <div className="form-group">
               <label>Full Name *</label>
-              <input name="full_name" value={form.full_name} onChange={handleChange} placeholder="e.g. Ishimwe Rene" />
+              <input name="full_name" value={form.full_name} onChange={handleChange} />
               {errors.full_name && <span className="field-error">{errors.full_name}</span>}
             </div>
             <div className="form-group">
               <label>Email *</label>
-              <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="e.g. user@gmail.com" />
+              <input name="email" type="email" value={form.email} onChange={handleChange} />
               {errors.email && <span className="field-error">{errors.email}</span>}
             </div>
           </div>
@@ -67,12 +67,12 @@ export default function AddUser() {
           <div className="form-row">
             <div className="form-group">
               <label>Phone *</label>
-              <input name="phone" value={form.phone} onChange={handleChange} placeholder="+250788000000" />
+              <input name="phone" value={form.phone} onChange={handleChange} />
               {errors.phone && <span className="field-error">{errors.phone}</span>}
             </div>
             <div className="form-group">
               <label>Password *</label>
-              <input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Min. 6 characters" />
+              <input name="password" type="password" value={form.password} onChange={handleChange} />
               {errors.password && <span className="field-error">{errors.password}</span>}
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function AddUser() {
             </div>
             <div className="form-group">
               <label>Department</label>
-              <input name="department" value={form.department} onChange={handleChange} placeholder="e.g. Human Resources" />
+              <input name="department" value={form.department} onChange={handleChange} />
             </div>
           </div>
 
@@ -100,7 +100,7 @@ export default function AddUser() {
             </div>
             <div className="form-group">
               <label>Address</label>
-              <input name="address" value={form.address} onChange={handleChange} placeholder="e.g. Kigali, Rwanda" />
+              <input name="address" value={form.address} onChange={handleChange} />
             </div>
           </div>
 

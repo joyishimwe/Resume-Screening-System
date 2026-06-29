@@ -1,0 +1,41 @@
+{
+  "candidate_id": 25,
+  "cv_filename": "candidate_25_1780648304384.pdf",
+  "analysed_at": "2026-06-05T08:31:45.164Z",
+  "predicted_role": "Software Engineer",
+  "role_confidence": 38.7,
+  "all_role_scores": {
+    "Data Scientist": 33.9,
+    "Software Engineer": 38.7,
+    "Web Developer": 27.3
+  },
+  "extracted_skills": [
+    "r",
+    "git",
+    "java",
+    "machine learning",
+    "python",
+    "react",
+    "node",
+    "php"
+  ],
+  "name_extracted": null,
+  "email_extracted": "ishimwejosiane002@gmail.com",
+  "phone_extracted": "0789467644",
+  "education_extracted": "diploma",
+  "experience_extracted": 0,
+  "skills_extracted": [
+    "cyber security",
+    "excel",
+    "git",
+    "github",
+    "java",
+    "machine learning",
+    "node.js",
+    "php",
+    "python",
+    "react"
+  ],
+  "cv_text_length": 1946,
+  "cv_text_preview": "CURRICULUM VITAE(CV)\n1. PERSONAL IDENTIFICATION\nNames: Ishimwe Josiane\nMarital status: SINGLE\nEmail address: ishimwejosiane002@gmail.com\nCell Phone:0789467644\n2. ACCOMPLISHED STUDIES\nName of Schools attended From to Certificate obtained\nADVANCED DIPOLMA:RP Musanze\ncollege\n2022 2025 A1 in Information and\nTechnology\nADVANCED LEVEL: G.S saint esprit\nMushaka\n2018 2021\nA2 in Mathematics,\nComputer science and\nEconomics\nORDINARY LEVEL: G.S saint esprit\nMushaka\n2015 2017 O Level Certificate\nPRIMARY SCHO"
+}

@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Auto Save After Write",
+  "description": "Automatically saves any file that Kiro writes or edits, preventing editor buffer conflicts with disk changes",
+  "version": "1",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": [
+      "write"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "echo \"File saved to disk\""
+  }
+}

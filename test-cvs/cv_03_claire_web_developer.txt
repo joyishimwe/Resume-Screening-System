@@ -1,0 +1,40 @@
+CURRICULUM VITAE
+
+Name: Honorine Ukwishatse
+Email: joy.learner03@gmail.com
+Phone: +250788003003
+Address: Huye, Rwanda
+Gender: Female
+
+PROFESSIONAL SUMMARY
+Creative Web Developer with 4 years of experience designing and building responsive,
+user-friendly web applications. Passionate about UI/UX design and modern frontend technologies.
+
+EDUCATION
+2015 - 2019: Bachelor's Degree in Information Technology, University of Rwanda, Huye Campus
+2020: Google UX Design Certificate
+
+WORK EXPERIENCE
+2020 - 2024: Frontend Web Developer at Andela Rwanda, Kigali
+- Built responsive web applications using React, Vue.js, and Angular
+- Designed UI components with Figma and implemented with CSS/Sass
+- Integrated REST APIs and GraphQL endpoints
+- Optimized website performance achieving 95+ Lighthouse scores
+- Collaborated with backend teams using Git and Agile methodology
+
+2019 - 2020: Junior Web Developer at Digital Umuganda
+- Developed static websites using HTML, CSS, and JavaScript
+- Maintained WordPress sites and implemented Bootstrap themes
+
+SKILLS
+HTML, CSS, JavaScript, React, Vue, Angular, Next.js, TypeScript, Sass, Bootstrap,
+Tailwind, Figma, GraphQL, REST APIs, Git, Node.js, MongoDB, Responsive Design,
+UI/UX, WordPress, jQuery, Webpack, Frontend, Backend
+
+CERTIFICATIONS
+Google UX Design Certificate (2020)
+Meta Front-End Developer Certificate (2022)
+AWS Certified Developer (2023)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Good

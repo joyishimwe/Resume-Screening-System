@@ -1,0 +1,41 @@
+CURRICULUM VITAE
+
+Name: Grace Mutesi
+Email: grace.mutesi@gmail.com
+Phone: +250788007007
+Address: Musanze, Rwanda
+Gender: Female
+
+PROFESSIONAL SUMMARY
+Data Analyst with 3 years of experience transforming raw data into meaningful insights.
+Skilled in statistical analysis, data visualization, and business intelligence reporting.
+
+EDUCATION
+2016 - 2020: Bachelor's Degree in Statistics and Applied Mathematics, University of Rwanda
+2021: Google Data Analytics Professional Certificate
+
+WORK EXPERIENCE
+2021 - 2024: Data Analyst at Rwanda Development Board, Kigali
+- Analyzed investment data and produced monthly performance reports
+- Built interactive dashboards using Tableau and Power BI for executive team
+- Wrote complex SQL queries to extract and transform data from multiple sources
+- Performed statistical analysis using Python and R to identify business trends
+- Automated reporting processes saving 15 hours per week
+
+2020 - 2021: Junior Data Analyst at Equity Bank Rwanda
+- Collected and cleaned financial datasets for analysis
+- Created Excel reports and pivot tables for management
+- Assisted senior analysts with statistical modeling
+
+SKILLS
+SQL, Python, R, Excel, Tableau, Power BI, Statistics, Data Analysis, Data Visualization,
+Pandas, NumPy, Machine Learning, Feature Engineering, MySQL, PostgreSQL,
+Google Analytics, Business Intelligence, Regression, Classification, Reporting
+
+CERTIFICATIONS
+Google Data Analytics Professional Certificate (2021)
+Microsoft Power BI Data Analyst (2022)
+Oracle Certified Professional (2023)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Good

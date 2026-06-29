@@ -1,0 +1,49 @@
+{
+  "candidate_id": 9,
+  "cv_filename": "candidate_9_1777962502846.pdf",
+  "analysed_at": "2026-05-11T10:48:03.761Z",
+  "predicted_role": "Data Scientist",
+  "role_confidence": 91.4,
+  "all_role_scores": {
+    "Data Scientist": 91.4,
+    "Software Engineer": 2.8,
+    "Web Developer": 5.8
+  },
+  "extracted_skills": [
+    "mysql",
+    "machine learning",
+    "sql",
+    "pandas",
+    "python",
+    "tableau",
+    "data analysis",
+    "statistics",
+    "regression",
+    "feature engineering",
+    "postgresql",
+    "r",
+    "classification",
+    "numpy"
+  ],
+  "name_extracted": "Grace Mutesi",
+  "email_extracted": "grace.mutesi@gmail.com",
+  "phone_extracted": "+250788007007",
+  "education_extracted": "bachelor",
+  "experience_extracted": 3,
+  "skills_extracted": [
+    "python",
+    "go",
+    "mysql",
+    "postgresql",
+    "oracle",
+    "machine learning",
+    "pandas",
+    "numpy",
+    "data analysis",
+    "tableau",
+    "power bi",
+    "excel"
+  ],
+  "cv_text_length": 1554,
+  "cv_text_preview": "CURRICULUM VITAE\nPersonal Information\nName: Grace Mutesi\nEmail: grace.mutesi@gmail.com\nPhone: +250788007007\nAddress: Musanze, Rwanda\nGender: Female\nProfessional Summary\nData Analyst with 3 years of experience transforming raw data into meaningful insights. Skilled in statistical\nanalysis, data visualization, and business intelligence reporting.\nEducation\n2016 - 2020: Bachelor's Degree in Statistics and Applied Mathematics, University of Rwanda\n2021: Google Data Analytics Professional Certificate"
+}

@@ -24,11 +24,11 @@ function StatCard({ icon, label, value, color }) {
 }
 
 const LINE_STYLE = {
-  info:    { color: '#c7d2fe', icon: 'ℹ️' },
+  info:    { color: '#c7d2fe', icon: 'i' },
   log:     { color: '#94a3b8', icon: '·' },
-  warn:    { color: '#fcd34d', icon: '⚠️' },
-  error:   { color: '#fca5a5', icon: '❌' },
-  success: { color: '#6ee7b7', icon: '✅' },
+  warn:    { color: '#fcd34d', icon: '!' },
+  error:   { color: '#fca5a5', icon: 'x' },
+  success: { color: '#6ee7b7', icon: 'ok' },
 }
 
 export default function RetrainModel() {
@@ -115,21 +115,22 @@ export default function RetrainModel() {
     <div>
       <p className="welcome-text">
         Retrain the Random Forest model on the latest dataset and hot-reload it into the ML API — no restart required.
+        After retraining, screening and job matching use skills, education, field of study, experience, and the ML score when the application deadline passes.
       </p>
 
       {/* Current model stats */}
       {status && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 28 }}>
-          <StatCard icon="🎯" label="Accuracy"      value={`${status.accuracy}%`}  color="#6366f1" />
-          <StatCard icon="📊" label="5-fold CV"      value={`${status.cv_mean}%`}   color="#10b981" />
-          <StatCard icon="🌲" label="Trees"          value={status.n_estimators}    color="#f59e0b" />
-          <StatCard icon="🔢" label="TF-IDF Features" value={status.n_features?.toLocaleString()} color="#0ea5e9" />
+          <StatCard icon="Acc" label="Accuracy"      value={`${status.accuracy}%`}  color="#e85d4c" />
+          <StatCard icon="CV" label="5-fold CV"      value={`${status.cv_mean}%`}   color="#10b981" />
+          <StatCard icon="Tr" label="Trees"          value={status.n_estimators}    color="#f59e0b" />
+          <StatCard icon="Feat" label="TF-IDF Features" value={status.n_features?.toLocaleString()} color="#0ea5e9" />
         </div>
       )}
 
       {!status && (
         <div style={{ background: 'var(--danger-light)', border: '1px solid #fca5a5', borderRadius: 'var(--radius)', padding: '12px 16px', marginBottom: 20, fontSize: 14, color: '#dc2626', fontWeight: 600 }}>
-          ⚠️ ML API is offline. Start it first: <code style={{ background: '#fee2e2', padding: '2px 6px', borderRadius: 4 }}>cd ml && python app.py</code>
+          ML API is offline. Start it first: <code style={{ background: '#fee2e2', padding: '2px 6px', borderRadius: 4 }}>cd ml && python app.py</code>
         </div>
       )}
 
@@ -162,15 +163,15 @@ export default function RetrainModel() {
             style={{ minWidth: 180, height: 44, display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}
           >
             {running ? (
-              <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⏳</span> Training...</>
+              <>Training...</>
             ) : (
-              <><span>🔄</span> Start Retraining</>
+              <>Start Retraining</>
             )}
           </button>
         </div>
 
         {error && (
-          <div className="alert alert-error" style={{ marginTop: 16 }}>❌ {error}</div>
+          <div className="alert alert-error" style={{ marginTop: 16 }}>{error}</div>
         )}
       </div>
 
@@ -212,7 +213,7 @@ export default function RetrainModel() {
           color: '#fff', display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap',
           boxShadow: '0 8px 24px rgba(16,185,129,0.35)',
         }}>
-          <div style={{ fontSize: 48 }}>🎉</div>
+          <div style={{ fontSize: 36, fontWeight: 800, color: '#10b981' }}>Done</div>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 6 }}>Retraining Complete!</div>
             <div style={{ fontSize: 14, opacity: 0.9 }}>

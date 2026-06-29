@@ -47,14 +47,19 @@ export default function MatchingJobs() {
 
   return (
     <div>
+      <header className="cp-page-header" style={{ marginBottom: 20 }}>
+        <h1>Matching jobs</h1>
+        <p>Roles that align with your skills and education from your profile.</p>
+      </header>
+
       {/* CV warning */}
       {!loading && resumeStatus && !resumeStatus.has_resume && (
         <div className="cv-banner" style={{ marginBottom: 20 }}>
           <div className="cv-banner-left">
-            <span className="cv-banner-icon">⚠️</span>
+            <span className="cv-banner-icon" aria-hidden="true">!</span>
             <div>
               <strong>CV required to apply</strong>
-              <p>Upload your CV first so the AI model can screen your application.</p>
+              <p>Upload your CV first so the system can screen your application.</p>
             </div>
           </div>
           <button className="cv-banner-btn" onClick={() => navigate('/candidate/profile')}>
@@ -64,8 +69,8 @@ export default function MatchingJobs() {
       )}
 
       <div className="ai-notice" style={{ marginBottom: 20 }}>
-        💡 Only jobs that match your skills and education level are shown here.
-        After the deadline, the AI model will automatically decide shortlisting.
+        Only jobs that match your skills and education level are shown here.
+        After the deadline, screening will automatically decide shortlisting.
       </div>
 
       {loading ? (
@@ -83,12 +88,11 @@ export default function MatchingJobs() {
               <div className="job-card" key={job.id}>
                 <div className="job-card-header">
                   <h3>{job.title}</h3>
-                  <span className="badge badge-success">{job.matchScore}% match</span>
                 </div>
                 <div className="job-meta">
-                  <span>📍 {job.location}</span>
+                  <span>{job.location}</span>
                   <span>🕐 {job.job_type?.replace('_', ' ')}</span>
-                  <span>📅 Deadline: {job.deadline?.split('T')[0]}</span>
+                  <span>Deadline: {job.deadline?.split('T')[0]}</span>
                 </div>
                 <div className="job-skills">
                   <span className="skills-label">Matched skills:</span>
@@ -99,7 +103,7 @@ export default function MatchingJobs() {
                   onClick={() => !isApplied && openApply(job)}
                   disabled={isApplied}
                 >
-                  {isApplied ? '✅ Applied' : 'Apply Now'}
+                  {isApplied ? 'Applied' : 'Apply Now'}
                 </button>
               </div>
             )
@@ -114,15 +118,15 @@ export default function MatchingJobs() {
             <h3 className="modal-title">Apply for {modal.title}</h3>
             {submitted ? (
               <div className="alert alert-success">
-                ✅ Application submitted! The AI model will screen your CV after the deadline ({modal.deadline?.split('T')[0]}).
+                ✅ Application submitted! Screening will screen your CV after the deadline ({modal.deadline?.split('T')[0]}).
               </div>
             ) : (
               <form onSubmit={handleApply} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-                  Your uploaded CV will be used by the AI model to evaluate your application.
+                  Your uploaded CV will be used by the system to evaluate your application.
                 </p>
                 <div className="ai-notice">
-                  🤖 After <strong>{modal.deadline?.split('T')[0]}</strong>, the AI model will automatically
+                  After <strong>{modal.deadline?.split('T')[0]}</strong>, screening will automatically
                   analyze your CV against the job requirements and notify you whether you are{' '}
                   <strong>Shortlisted</strong> or <strong>Not Shortlisted</strong>.
                 </div>

@@ -1,0 +1,42 @@
+CURRICULUM VITAE
+
+Name: David Niyonzima
+Email: david.niyonzima@gmail.com
+Phone: +250788004004
+Address: Kigali, Rwanda
+Gender: Male
+
+PROFESSIONAL SUMMARY
+DevOps Engineer with 4 years of experience in cloud infrastructure, automation, and CI/CD pipelines.
+Expert in containerization and orchestration technologies.
+
+EDUCATION
+2014 - 2018: Bachelor's Degree in Computer Engineering, INES Ruhengeri
+2020: Certified Kubernetes Administrator
+
+WORK EXPERIENCE
+2020 - 2024: DevOps Engineer at Irembo, Kigali
+- Managed AWS cloud infrastructure for government digital services
+- Built and maintained CI/CD pipelines using Jenkins and GitHub Actions
+- Containerized applications using Docker and orchestrated with Kubernetes
+- Implemented Infrastructure as Code using Terraform and Ansible
+- Monitored systems using Prometheus, Grafana, and ELK stack
+- Reduced deployment time by 70% through automation
+
+2018 - 2020: System Administrator at Rwanda Revenue Authority
+- Managed Linux servers and network infrastructure
+- Implemented backup and disaster recovery procedures
+- Monitored system performance and resolved incidents
+
+SKILLS
+AWS, Azure, GCP, Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions,
+Linux, Bash, Python, CI/CD, Git, Nginx, Apache, Prometheus, Grafana, ELK Stack,
+Microservices, Networking, Security, Redis, PostgreSQL, MySQL
+
+CERTIFICATIONS
+Certified Kubernetes Administrator (2020)
+AWS Certified Solutions Architect (2021)
+Certified Ethical Hacker (2022)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native

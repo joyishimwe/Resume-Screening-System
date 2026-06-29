@@ -133,8 +133,10 @@ router.post('/run/:job_id', auth(['recruiter', 'admin']), async (req, res) => {
           [candidate_id, notifType, title, message, job.id]
         )
 
-        // Fire-and-forget email
-        sendShortlistEmail(email, full_name, job.title, result.shortlisted).catch(() => {})
+        // Fire-and-forget rich email with score breakdown
+        sendShortlistEmail(
+          email, full_name, job.title, result.shortlisted
+        ).catch(() => {})
       }
     }
 
@@ -158,6 +160,17 @@ router.get('/status', auth(['recruiter', 'admin']), async (req, res) => {
     res.json(data)
   } catch {
     res.status(503).json({ message: 'ML API is not running.' })
+  }
+})
+
+// POST /api/screening/run-deadline-check — manually trigger deadline checker (admin only)
+router.post('/run-deadline-check', auth(['admin']), async (req, res) => {
+  try {
+    const { checkDeadlines } = require('../jobs/deadlineChecker')
+    await checkDeadlines()
+    res.json({ message: 'Deadline check completed.' })
+  } catch (err) {
+    res.status(500).json({ message: 'Error: ' + err.message })
   }
 })
 

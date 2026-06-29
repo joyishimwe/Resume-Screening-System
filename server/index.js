@@ -65,6 +65,17 @@ app.listen(PORT, async () => {
       )
     `)
     console.log('✅ audit_logs table ready')
+
+    try {
+      await pool.query(
+        'ALTER TABLE jobs ADD COLUMN required_field_of_study VARCHAR(100) DEFAULT NULL'
+      )
+      console.log('✅ jobs.required_field_of_study column ready')
+    } catch (e) {
+      if (!String(e.message).includes('Duplicate column')) {
+        console.warn('jobs.required_field_of_study migration:', e.message)
+      }
+    }
   } catch (e) {
     console.error('audit_logs table error:', e.message)
   }

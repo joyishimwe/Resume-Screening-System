@@ -2,33 +2,33 @@ import { useState, useEffect, useCallback } from 'react'
 import { getAuditLogs, getAuditStats } from '../../api'
 
 const ACTION_META = {
-  login:                { icon: '🔑', color: '#6366f1', label: 'Login' },
-  login_failed:         { icon: '🚫', color: '#ef4444', label: 'Login Failed' },
-  user_registered:      { icon: '👤', color: '#10b981', label: 'Registered' },
-  user_created:         { icon: '➕', color: '#10b981', label: 'User Created' },
-  user_activated:       { icon: '✅', color: '#10b981', label: 'Activated' },
-  user_deactivated:     { icon: '🔒', color: '#f59e0b', label: 'Deactivated' },
-  job_created:          { icon: '📝', color: '#6366f1', label: 'Job Posted' },
-  job_deleted:          { icon: '🗑️', color: '#ef4444', label: 'Job Deleted' },
-  application_submitted:{ icon: '📨', color: '#8b5cf6', label: 'Applied' },
-  cv_uploaded:          { icon: '📄', color: '#0ea5e9', label: 'CV Uploaded' },
-  auto_applied:         { icon: '🤖', color: '#10b981', label: 'Auto Applied' },
-  screened:             { icon: '🔬', color: '#f59e0b', label: 'Screened' },
-  shortlisted:          { icon: '🏆', color: '#10b981', label: 'Shortlisted' },
-  rejected:             { icon: '❌', color: '#ef4444', label: 'Rejected' },
+  login:                { icon: 'In', color: '#e85d4c', label: 'Login' },
+  login_failed:         { icon: 'F', color: '#ef4444', label: 'Login Failed' },
+  user_registered:      { icon: 'R', color: '#10b981', label: 'Registered' },
+  user_created:         { icon: 'C', color: '#10b981', label: 'User Created' },
+  user_activated:       { icon: 'A', color: '#10b981', label: 'Activated' },
+  user_deactivated:     { icon: 'D', color: '#f59e0b', label: 'Deactivated' },
+  job_created:          { icon: 'J', color: '#e85d4c', label: 'Job Posted' },
+  job_deleted:          { icon: 'Del', color: '#ef4444', label: 'Job Deleted' },
+  application_submitted:{ icon: 'Ap', color: '#d14f3f', label: 'Applied' },
+  cv_uploaded:          { icon: 'CV', color: '#0ea5e9', label: 'CV Uploaded' },
+  auto_applied:         { icon: 'Au', color: '#10b981', label: 'Auto Applied' },
+  screened:             { icon: 'Sc', color: '#f59e0b', label: 'Screened' },
+  shortlisted:          { icon: 'Sh', color: '#10b981', label: 'Shortlisted' },
+  rejected:             { icon: 'Re', color: '#ef4444', label: 'Rejected' },
 }
 
 const ENTITY_COLORS = {
-  auth:        '#6366f1',
+  auth:        '#e85d4c',
   user:        '#10b981',
-  candidate:   '#8b5cf6',
+  candidate:   '#d14f3f',
   job:         '#0ea5e9',
   application: '#f59e0b',
   resume:      '#ec4899',
 }
 
 function ActionBadge({ action }) {
-  const m = ACTION_META[action] || { icon: '📋', color: '#64748b', label: action }
+  const m = ACTION_META[action] || { icon: '·', color: '#64748b', label: action }
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: 5,
@@ -55,7 +55,7 @@ function EntityBadge({ type }) {
 }
 
 function RoleBadge({ role }) {
-  const map = { admin: '#6366f1', recruiter: '#8b5cf6', candidate: '#10b981', system: '#64748b' }
+  const map = { admin: '#e85d4c', recruiter: '#d14f3f', candidate: '#10b981', system: '#64748b' }
   const color = map[role] || '#64748b'
   return (
     <span style={{
@@ -144,16 +144,16 @@ export default function AuditLog() {
   const clearFilters = () => { setSearch(''); setAction(''); setEntity(''); setFrom(''); setTo('') }
 
   return (
-    <div>
+    <div style={{ zoom: 0.85, transformOrigin: 'top left' }}>
       <p className="welcome-text">Complete record of all system actions — logins, job posts, applications, CV uploads, and user management.</p>
 
       {/* ── Stats ── */}
       {stats && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 28 }}>
-          <StatCard icon="📋" label="Total Events"   value={stats.total}  color="#6366f1" />
-          <StatCard icon="📅" label="Today"          value={stats.today}  color="#10b981" />
-          <StatCard icon="🔑" label="Logins Today"   value={stats.byAction?.find(a => a.action === 'login')?.cnt || 0} color="#0ea5e9" />
-          <StatCard icon="🚫" label="Failed Logins"  value={stats.byAction?.find(a => a.action === 'login_failed')?.cnt || 0} color="#ef4444" />
+          <StatCard icon="Ev" label="Total Events"   value={stats.total}  color="#e85d4c" />
+          <StatCard icon="To" label="Today"          value={stats.today}  color="#10b981" />
+          <StatCard icon="In" label="Logins Today"   value={stats.byAction?.find(a => a.action === 'login')?.cnt || 0} color="#0ea5e9" />
+          <StatCard icon="Fl" label="Failed Logins"  value={stats.byAction?.find(a => a.action === 'login_failed')?.cnt || 0} color="#ef4444" />
         </div>
       )}
 
@@ -164,14 +164,14 @@ export default function AuditLog() {
           <div style={{ flex: 1, minWidth: 200 }}>
             <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', display: 'block', marginBottom: 5, textTransform: 'uppercase', letterSpacing: 0.5 }}>Search</label>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--bg)', border: '1.5px solid var(--border)', borderRadius: 'var(--radius)', padding: '9px 14px' }}>
-              <span>🔍</span>
+              <span>Search</span>
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Actor name, email, detail..."
                 style={{ border: 'none', outline: 'none', fontSize: 14, background: 'transparent', width: '100%', fontFamily: 'var(--sans)' }}
               />
-              {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: 16, padding: 0 }}>✕</button>}
+              {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: 16, padding: 0 }}>Clear</button>}
             </div>
           </div>
 
@@ -207,7 +207,7 @@ export default function AuditLog() {
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
             <button onClick={clearFilters} className="btn-cancel" style={{ height: 42 }}>Clear</button>
             <button onClick={exportCSV} className="btn-submit" style={{ height: 42, display: 'flex', alignItems: 'center', gap: 6 }}>
-              ⬇️ Export CSV
+              Export CSV
             </button>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function AuditLog() {
           </div>
         ) : logs.length === 0 ? (
           <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--text-light)', fontSize: 14 }}>
-            <div style={{ fontSize: 40, marginBottom: 10 }}>📋</div>
+            <div style={{ fontSize: 28, marginBottom: 10, color: 'var(--text-muted)', fontWeight: 700 }}>No logs</div>
             No audit events found.
           </div>
         ) : (

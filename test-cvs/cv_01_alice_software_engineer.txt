@@ -1,0 +1,36 @@
+CURRICULUM VITAE
+
+Name: Ishimwe Joy
+Email: jodyneishimwe@gmail.com
+Phone: +250782767482
+Address: Kigali, Rwanda
+Gender: Female
+
+PROFESSIONAL SUMMARY
+Motivated Software Engineer with 3 years of experience building scalable web applications.
+Strong background in full-stack development using modern JavaScript frameworks and cloud technologies.
+
+EDUCATION
+2016 - 2020: Bachelor's Degree in Computer Science, University of Rwanda, Kigali
+2021: AWS Certified Solutions Architect
+
+WORK EXPERIENCE
+2021 - 2024: Software Engineer at RwandaIT Solutions, Kigali
+- Developed REST APIs using Node.js and Express
+- Built frontend interfaces with React and TypeScript
+- Managed MySQL and MongoDB databases
+- Deployed applications on AWS using Docker and Kubernetes
+- Implemented CI/CD pipelines with Jenkins and GitHub Actions
+
+2020 - 2021: Junior Developer at TechHub Rwanda
+- Assisted in developing web applications using JavaScript and HTML/CSS
+
+SKILLS
+JavaScript, TypeScript, React, Node.js, Express, REST APIs, Git, Docker, Kubernetes,
+AWS, MySQL, MongoDB, HTML, CSS, Python, CI/CD, Linux, Agile, Scrum
+
+CERTIFICATIONS
+AWS Certified Solutions Architect (2021), Scrum Master Certified (2022)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Basic

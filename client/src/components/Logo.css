@@ -1,0 +1,248 @@
+/* RSS official logo image */
+
+.rss-logo-img {
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.rss-logo-mark {
+  flex-shrink: 0;
+}
+
+.rss-logo-img--nav,
+.rss-logo-img--auth,
+.rss-logo-img--lockup {
+  background: #000;
+  border-radius: 10px;
+  padding: 6px 12px;
+  box-sizing: content-box;
+}
+
+.rss-logo-img--nav {
+  height: 48px;
+}
+
+.rss-logo-img--footer {
+  height: 52px;
+  padding: 4px 10px;
+  background: #000;
+  border-radius: 8px;
+  box-sizing: content-box;
+}
+
+.rss-logo-img--sidebar {
+  height: 36px;
+}
+
+.rss-logo-img--auth {
+  height: 80px;
+  margin: 0 auto;
+  object-position: center;
+}
+
+.rss-logo-img--lockup {
+  height: 44px;
+}
+
+.rss-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.rss-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+
+.rss-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--lever-text, #1a1a1a);
+}
+
+.rss-brand-tagline {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lever-text-light, #8a8a8a);
+}
+
+.rss-brand-subtitle,
+.rss-sidebar-role {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rss-footer-brand {
+  display: flex;
+  align-items: center;
+}
+
+/* Full system name next to logo */
+.rss-brand-full-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.rss-brand-full-name-accent {
+  color: #e85d4c;
+}
+
+.rss-brand-full-name--light {
+  color: #1a1a1a;
+}
+
+.rss-brand-full-name--dark,
+.rss-brand-full-name--sidebar {
+  color: #fff;
+}
+
+.rss-brand-full-name--sidebar .rss-brand-full-name-accent {
+  color: #e85d4c;
+}
+
+.rss-footer-brand-lockup .rss-brand-full-name {
+  color: #fff;
+}
+
+.rss-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rss-sidebar-brand {
+  min-width: 0;
+  width: 100%;
+}
+
+.rss-sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rss-sidebar-logo-icon {
+  flex-shrink: 0;
+}
+
+.rss-sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rss-sidebar-brand-text .rss-brand-full-name {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.rss-sidebar-role {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.rss-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.rss-auth-brand .rss-brand-full-name {
+  font-size: 18px;
+}
+
+.rss-nav-brand {
+  margin: 0;
+  padding: 8px 12px 8px 0;
+  gap: 0;
+  border-radius: 0;
+}
+
+
+.rss-nav-logo-icon {
+  flex-shrink: 0;
+  width: 54px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  display: flex;
+  align-items: center;
+}
+
+.rss-logo-img--nav-icon {
+  height: 52px;
+  width: 130px;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 0;
+  background: #000;
+}
+
+.rss-nav-brand-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.rss-nav-brand-words .rss-brand-full-name {
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .rss-nav-brand-words .rss-brand-full-name {
+    font-size: 12px;
+  }
+
+  .rss-nav-brand-lockup {
+    gap: 8px;
+  }
+
+  .rss-nav-logo-icon {
+    width: 46px;
+    height: 38px;
+  }
+
+  .rss-logo-img--nav-icon {
+    height: 44px;
+    width: 110px;
+  }
+}
+
+@media (max-width: 420px) {
+  .rss-nav-brand-words {
+    display: none;
+  }
+}

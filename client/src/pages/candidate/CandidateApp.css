@@ -424,3 +424,29 @@
   letter-spacing: 0.5px;
 }
 .ca-drawer-logout:hover { background: var(--warning-light); }
+
+/* ── Mobile Responsiveness ── */
+@media (max-width: 768px) {
+  /* Navbar */
+  .ca-navbar { padding: 0 14px; height: 58px; gap: 10px; }
+  .ca-navbar-title { display: none; }
+  .ca-navbar-username { display: none; }
+  .ca-navbar-brand { font-size: 17px; }
+
+  /* Drawer always available on mobile */
+  .ca-hamburger { display: flex; }
+}
+
+@media (max-width: 640px) {
+  /* Drawer width */
+  .ca-drawer { width: 85vw; max-width: 300px; }
+
+  /* CV card */
+  .ca-cv-card { padding: 14px; }
+  .ca-cv-card-title { font-size: 11px; }
+
+  /* Countdown */
+  .ca-countdown { flex-wrap: wrap; gap: 4px; }
+  .ca-count-box { min-width: 40px; padding: 4px 6px; }
+  .ca-count-num { font-size: 14px; }
+}

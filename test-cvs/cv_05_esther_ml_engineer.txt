@@ -1,0 +1,41 @@
+CURRICULUM VITAE
+
+Name: Esther Ingabire
+Email: esther.ingabire@gmail.com
+Phone: +250788005005
+Address: Kigali, Rwanda
+Gender: Female
+
+PROFESSIONAL SUMMARY
+Machine Learning Engineer with 3 years of experience developing and deploying ML models
+in production environments. Specialized in computer vision and natural language processing.
+
+EDUCATION
+2015 - 2019: Bachelor's Degree in Electrical Engineering, University of Rwanda
+2021: Master's Degree in Artificial Intelligence, Carnegie Mellon University Africa
+
+WORK EXPERIENCE
+2021 - 2024: Machine Learning Engineer at Zipline Rwanda, Kigali
+- Developed computer vision models for drone delivery route optimization
+- Built NLP models for automated customer support (85% accuracy)
+- Deployed ML models using TensorFlow Serving and PyTorch
+- Managed data pipelines using Apache Kafka and Spark
+- Collaborated with data scientists to improve model performance
+
+2019 - 2021: AI Research Assistant, Carnegie Mellon University Africa
+- Conducted research on deep learning for medical image analysis
+- Published paper on neural network optimization techniques
+- Implemented classification and regression models using Scikit-learn
+
+SKILLS
+Python, TensorFlow, PyTorch, Scikit-learn, Keras, Machine Learning, Deep Learning,
+NLP, Computer Vision, SQL, Pandas, NumPy, Spark, Kafka, Docker, AWS, Git,
+Feature Engineering, Neural Networks, Data Analysis, Statistics, R, Tableau
+
+CERTIFICATIONS
+TensorFlow Developer Certificate (2021)
+Google Cloud Professional ML Engineer (2022)
+Microsoft Azure AI Engineer Associate (2023)
+
+LANGUAGES
+English: Fluent | Kinyarwanda: Native | French: Good

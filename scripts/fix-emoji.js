@@ -1,0 +1,11 @@
+const fs = require('fs')
+const path = process.argv[2]
+let s = fs.readFileSync(path, 'utf8')
+s = s.replace(/<div style=\{\{ fontSize: 24 \}\}>🤖<\/motion>/g, '')
+s = s.replace(/<motion style=\{\{ fontSize: 24 \}\}>🤖<\/motion>/g, '')
+s = s.replace(/<div style=\{\{ fontSize: 24 \}\}>🤖<\/div>/g, '')
+s = s.replace('Extracted Profile Information', 'Extracted profile information')
+s = s.replace(/⏳ /g, '')
+s = s.replace(/🎯/g, '')
+fs.writeFileSync(path, s)
+console.log('done', path)

@@ -140,7 +140,7 @@ export default function ModelVerification() {
 
       {!mlStatus && !loading && (
         <div style={{ background: 'var(--danger-light)', border: '1px solid #fca5a5', borderRadius: 'var(--radius)', padding: '12px 16px', marginBottom: 20, fontSize: 14, color: '#dc2626', fontWeight: 600 }}>
-          ⚠️ ML API is offline. Start it with: <code style={{ background: '#fee2e2', padding: '2px 6px', borderRadius: 4 }}>cd ml && python app.py</code>
+          ML API is offline. Start it with: <code style={{ background: '#fee2e2', padding: '2px 6px', borderRadius: 4 }}>cd ml && python app.py</code>
         </div>
       )}
 
@@ -173,9 +173,9 @@ export default function ModelVerification() {
             style={{ height: 42, display: 'flex', alignItems: 'center', gap: 8, minWidth: 160 }}
           >
             {verifying ? (
-              <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⏳</span> Verifying...</>
+              <>Verifying...</>
             ) : (
-              <><span>🔬</span> Run Verification</>
+              <>Run Verification</>
             )}
           </button>
         </div>
@@ -198,7 +198,7 @@ export default function ModelVerification() {
       </div>
 
       {error && (
-        <div className="alert alert-error" style={{ marginBottom: 20 }}>⚠️ {error}</div>
+        <div className="alert alert-error" style={{ marginBottom: 20 }}>{error}</div>
       )}
 
       {/* ── Results ── */}
@@ -217,8 +217,8 @@ export default function ModelVerification() {
               color: result.db_status === (result.shortlisted ? 'shortlisted' : 'not_shortlisted') ? 'var(--secondary-dark)' : '#d97706',
             }}>
               {result.db_status === (result.shortlisted ? 'shortlisted' : 'not_shortlisted')
-                ? `✅ Model agrees with stored decision: ${result.db_status} (DB score: ${result.db_match_score}%)`
-                : `⚠️ Model disagrees with stored decision. DB: ${result.db_status} (${result.db_match_score}%) vs Model: ${result.shortlisted ? 'shortlisted' : 'not_shortlisted'} (${result.match_score}%)`
+                ? `Model agrees with stored decision: ${result.db_status} (DB score: ${result.db_match_score}%)`
+                : `Model disagrees with stored decision. DB: ${result.db_status} (${result.db_match_score}%) vs Model: ${result.shortlisted ? 'shortlisted' : 'not_shortlisted'} (${result.match_score}%)`
               }
             </div>
           )}

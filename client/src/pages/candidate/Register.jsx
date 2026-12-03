@@ -52,17 +52,17 @@ function validateEmail(email) {
 
 function validatePhone(phone) {
   const trimmed = phone.trim()
-  const digits  = trimmed.replace(/\D/g, '')
-  // Local: exactly 10 digits starting with 0 (e.g. 0789467644)
-  if (/^0\d{9}$/.test(digits)) return true
-  // International: + then country code (1-3 digits) + exactly 9 subscriber digits = 10-12 digits total
-  // Rwanda: +250 + 9 digits = 12 digits total after removing +
-  // Must be exactly 10-12 digits after removing + and spaces
-  const intlClean = trimmed.replace(/[\s\-()]/g, '')
-  if (/^\+\d+$/.test(intlClean)) {
-    const intlDigits = intlClean.slice(1) // remove +
-    // Country code 1-3 digits + 9 subscriber digits = 10-12 total
-    if (intlDigits.length >= 10 && intlDigits.length <= 12) return true
+  // Local format: exactly 10 digits starting with 0 (e.g. 0789467644)
+  if (/^0\d{9}$/.test(trimmed)) return true
+  // International format: + then exactly 1-3 digit country code + exactly 9 subscriber digits
+  // Total characters: 1(+) + 1-3(country) + 9(subscriber) = 11-13 chars max
+  // We explicitly check total length to prevent e.g. +2507894676444 (14 chars)
+  if (trimmed.startsWith('+')) {
+    const digits = trimmed.slice(1) // remove the +
+    // digits must be 10-12 total (1-3 country code + 9 subscriber)
+    if (digits.length < 10 || digits.length > 12) return false
+    if (!/^\d+$/.test(digits)) return false
+    return true
   }
   return false
 }
@@ -83,8 +83,11 @@ export default function Register() {
   const [showConfirm, setShowConfirm] = useState(false)
 
   const change = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
-    setErrors({ ...errors, [e.target.name]: '' })
+    let { name, value } = e.target
+    // Hard-limit phone to 13 chars (+250 = 4 chars + 9 digits = 13)
+    if (name === 'phone' && value.length > 13) return
+    setForm({ ...form, [name]: value })
+    setErrors({ ...errors, [name]: '' })
   }
 
   // ── Step 1 validation ──────────────────────────────────────────────────────
@@ -111,7 +114,7 @@ export default function Register() {
     if (!form.phone.trim()) {
       e.phone = 'Phone number is required'
     } else if (!validatePhone(form.phone)) {
-      e.phone = 'Enter a valid phone number (9–15 digits, e.g. +250788001001)'
+      e.phone = 'Enter a valid phone: 0789467644 or +250789467644'
     }
 
     // Gender
@@ -284,6 +287,7 @@ export default function Register() {
                   <input
                     name="phone" value={form.phone} onChange={change}
                     placeholder="0789467644 or +250789467644"
+                    maxLength={13}
                     style={{ borderColor: errors.phone ? '#e53e3e' : '' }}
                   />
                   {errors.phone && <span className="field-error">{errors.phone}</span>}

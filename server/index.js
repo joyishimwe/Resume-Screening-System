@@ -155,6 +155,19 @@ app.listen(PORT, async () => {
     )`)
 
     console.log('✅ Core tables ready')
+
+    // Seed default admin and recruiter if not exists
+    const bcrypt = require('bcryptjs')
+    const hash = await bcrypt.hash('Admin@1234', 10)
+    await pool.query(`
+      INSERT IGNORE INTO users (full_name, email, password_hash, role)
+      VALUES ('Admin User', 'admin@rss.com', ?, 'admin')
+    `, [hash])
+    await pool.query(`
+      INSERT IGNORE INTO users (full_name, email, password_hash, role)
+      VALUES ('Recruiter User', 'recruiter@rss.com', ?, 'recruiter')
+    `, [hash])
+    console.log('✅ Default users seeded')
     await pool.query(`
       CREATE TABLE IF NOT EXISTS audit_logs (
         id                INT AUTO_INCREMENT PRIMARY KEY,

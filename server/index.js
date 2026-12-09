@@ -154,6 +154,25 @@ app.listen(PORT, async () => {
       FOREIGN KEY (application_id) REFERENCES applications(id)
     )`)
 
+    await pool.query(`CREATE TABLE IF NOT EXISTS login_otps (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      email VARCHAR(100) NOT NULL,
+      otp VARCHAR(10) NOT NULL,
+      expires_at DATETIME NOT NULL,
+      used TINYINT(1) DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_email (email)
+    )`)
+
+    await pool.query(`CREATE TABLE IF NOT EXISTS password_reset_tokens (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      email VARCHAR(100) NOT NULL UNIQUE,
+      token VARCHAR(100) NOT NULL,
+      expires_at DATETIME NOT NULL,
+      used TINYINT(1) DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )`)
+
     console.log('✅ Core tables ready')
 
     // Seed default admin and recruiter if not exists

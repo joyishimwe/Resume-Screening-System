@@ -20,7 +20,14 @@ const PORT = process.env.PORT || 5000
 // ── CORS ──────────────────────────────────────────────────────────────────────
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',')
-  : ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175']
+  : [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      'http://localhost:5175',
+      'https://resume-screening-system-theta.vercel.app',
+      'https://resume-screening-system-git-main-joyishimwe.vercel.app',
+      'https://resume-screening-system-bijstcgpy-joyishimwe.vercel.app'
+    ]
 
 app.use(cors({ origin: allowedOrigins, credentials: true }))
 app.use(express.json())
